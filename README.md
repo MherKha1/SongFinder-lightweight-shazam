@@ -1,12 +1,21 @@
-## **Lightweight Shazam Emulator**
-This project is a lightweight Shazam emulator that takes an audio sample, compares it with songs in the database, and either finds a match or adds it as a new entry.
+# Lightweight Shazam
 
-Group:
-Sachin Singh
-Mher Khalatyan
-Ashley Ramsey
-Bennett Wolek
-Alaan Ismail
+## Overview
+This project is an audio fingerprinting system that identifies songs from microphone input, similar to Shazam.(CS 3307 Project)
+
+## Features
+- Real-time audio recording using PortAudio
+- FFT-based signal processing (FFTW3)
+- Acoustic fingerprint generation using peak detection
+- SQLite database for storing and matching fingerprints
+- GUI built with wxWidgets
+
+## Tech Stack
+- C++
+- FFTW3
+- SQLite
+- PortAudio
+- wxWidgets
 
 Build Instructions:
 
