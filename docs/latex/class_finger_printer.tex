@@ -1,0 +1,528 @@
+\doxysection{Finger\+Printer Class Reference}
+\hypertarget{class_finger_printer}{}\label{class_finger_printer}\index{FingerPrinter@{FingerPrinter}}
+
+
+Generates acoustic fingerprints from raw audio samples.  
+
+
+
+
+{\ttfamily \#include $<$Finger\+Printer.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_finger_printer_acd22247e08ff34048cfa55eb60148be1}{Finger\+Printer}} (int frame\+Size=2048, int hop\+Size=256, double peak\+Threshold=4.\+0, int neighborhood\+Time\+Radius=1, int neighborhood\+Frequency\+Radius=8, int target\+Zone\+Time\+Offset=1, int target\+Zone\+Time\+Width=20, int target\+Zone\+Frequency\+Width=100, int max\+Pairs\+Per\+Peak=5)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_finger_printer}{Finger\+Printer} with the given processing parameters. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \mbox{\hyperlink{class_finger_printer_ac64ae6a4774a52d98a704c221cc3132a}{create\+Fingerprints}} (const std\+::vector$<$ double $>$ \&audio\+Samples) const
+\begin{DoxyCompactList}\small\item\em Runs the complete fingerprinting pipeline on a block of audio samples. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_finger_printer_a529364e3470c9a6d11a210277d7d2d4d}{compute\+Magnitude\+Spectrogram}} (const std\+::vector$<$ double $>$ \&audio\+Samples) const
+\begin{DoxyCompactList}\small\item\em Computes a magnitude spectrogram from raw audio samples. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_peak}{Peak}} $>$ \mbox{\hyperlink{class_finger_printer_af0a7013fd05abcf5ecad909c0d450977}{find\+Peaks}} (const std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \&spectrogram) const
+\begin{DoxyCompactList}\small\item\em Detects strong local peaks in a spectrogram. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \mbox{\hyperlink{class_finger_printer_a6d80be6460533515b81656f345ef0204}{generate\+Hashes}} (const std\+::vector$<$ \mbox{\hyperlink{struct_peak}{Peak}} $>$ \&peaks) const
+\begin{DoxyCompactList}\small\item\em Generates fingerprint hashes by pairing anchor peaks with target peaks. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a74825a4963096a08e10c0f5d93384078}{get\+Frame\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Returns the configured FFT frame size. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_add53da7a3b68e7011a29e1171f3c3ac5}{get\+Hop\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Returns the configured hop size. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{class_finger_printer_acd7ffb2aae7d23fc69e8d15ad63d5e9e}{get\+Peak\+Threshold}} () const
+\begin{DoxyCompactList}\small\item\em Returns the peak detection threshold. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a5ef7c7228d6aaf85dfbe5dbeda1db0bc}{get\+Neighborhood\+Time\+Radius}} () const
+\begin{DoxyCompactList}\small\item\em Returns the time radius used for local maximum checks. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a21e5c4a151c58a58b7a7beaa76b8d134}{get\+Neighborhood\+Frequency\+Radius}} () const
+\begin{DoxyCompactList}\small\item\em Returns the frequency radius used for local maximum checks. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a19345124a818d240e9eea45e206fe25b}{get\+Target\+Zone\+Time\+Offset}} () const
+\begin{DoxyCompactList}\small\item\em Returns the time offset where the target zone begins. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a2d544c54ad3e9ebb780db2f3ca6be9c7}{get\+Target\+Zone\+Time\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Returns the width of the target zone in time. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a4014910b3d0e7c74efcbfdbbcad5a666}{get\+Target\+Zone\+Frequency\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Returns the width of the target zone in frequency. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_finger_printer_a3aef64fce669e0ac9fcb77f2150f61fa}{get\+Max\+Pairs\+Per\+Peak}} () const
+\begin{DoxyCompactList}\small\item\em Returns the maximum number of target pairs allowed per anchor peak. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \mbox{\hyperlink{class_finger_printer_ae0b986cebbe837c9c2ef67b756804144}{split\+Into\+Frames}} (const std\+::vector$<$ double $>$ \&audio\+Samples) const
+\begin{DoxyCompactList}\small\item\em Splits raw audio samples into overlapping frames. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_finger_printer_abb7651ef0f744819e349658b044fdbb6}{apply\+Hann\+Window}} (std\+::vector$<$ double $>$ \&frame) const
+\begin{DoxyCompactList}\small\item\em Applies a Hann window to a frame in place. \end{DoxyCompactList}\item 
+std\+::size\+\_\+t \mbox{\hyperlink{class_finger_printer_a6545ec7fe406007c975185aef4b960a4}{compute\+Hash}} (int anchor\+Frequency, int target\+Frequency, int delta\+Time) const
+\begin{DoxyCompactList}\small\item\em Computes a hash from an anchor-\/target peak pair. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_finger_printer_a5404f95fe6c84a4418440d0f5c1d035b}{is\+Local\+Maximum}} (const std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \&spectrogram, int center\+Time, int center\+Frequency) const
+\begin{DoxyCompactList}\small\item\em Determines whether a spectrogram point is a local maximum. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_finger_printer_a36a60c134f5614e2abea7f8352f6a4b4}\label{class_finger_printer_a36a60c134f5614e2abea7f8352f6a4b4} 
+int {\bfseries frame\+Size}
+\item 
+\Hypertarget{class_finger_printer_adf8534bbf1bbad68e0890dfd1ba556f4}\label{class_finger_printer_adf8534bbf1bbad68e0890dfd1ba556f4} 
+int {\bfseries hop\+Size}
+\item 
+\Hypertarget{class_finger_printer_a13ae7b6b50518962d72ce2dc8374bdf1}\label{class_finger_printer_a13ae7b6b50518962d72ce2dc8374bdf1} 
+double {\bfseries peak\+Threshold}
+\item 
+\Hypertarget{class_finger_printer_afeec0030a6b9b482c8189509b9ebd2e7}\label{class_finger_printer_afeec0030a6b9b482c8189509b9ebd2e7} 
+int {\bfseries neighborhood\+Time\+Radius}
+\item 
+\Hypertarget{class_finger_printer_aa7525e834c66d37e7a24670ed3b1790b}\label{class_finger_printer_aa7525e834c66d37e7a24670ed3b1790b} 
+int {\bfseries neighborhood\+Frequency\+Radius}
+\item 
+\Hypertarget{class_finger_printer_ad5f8f8eeb5a5a3df5a5672d38d75e16b}\label{class_finger_printer_ad5f8f8eeb5a5a3df5a5672d38d75e16b} 
+int {\bfseries target\+Zone\+Time\+Offset}
+\item 
+\Hypertarget{class_finger_printer_ad81f5e4f3d5ba66290355421da728e3a}\label{class_finger_printer_ad81f5e4f3d5ba66290355421da728e3a} 
+int {\bfseries target\+Zone\+Time\+Width}
+\item 
+\Hypertarget{class_finger_printer_a6a9b83b4c2cfc7aa67f17a32cc215847}\label{class_finger_printer_a6a9b83b4c2cfc7aa67f17a32cc215847} 
+int {\bfseries target\+Zone\+Frequency\+Width}
+\item 
+\Hypertarget{class_finger_printer_ab52b53a212c05d24a73e09440f55d781}\label{class_finger_printer_ab52b53a212c05d24a73e09440f55d781} 
+int {\bfseries max\+Pairs\+Per\+Peak}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Generates acoustic fingerprints from raw audio samples. 
+
+The \doxylink{class_finger_printer}{Finger\+Printer} class performs the main signal-\/processing pipeline for the project\+: splitting audio into frames, applying windowing, computing FFT magnitudes, detecting local peaks, and generating hash-\/based fingerprints from anchor-\/target peak pairs. 
+
+\label{doc-constructors}
+\Hypertarget{class_finger_printer_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_finger_printer_acd22247e08ff34048cfa55eb60148be1}\index{FingerPrinter@{FingerPrinter}!FingerPrinter@{FingerPrinter}}
+\index{FingerPrinter@{FingerPrinter}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{FingerPrinter()}{FingerPrinter()}}
+{\footnotesize\ttfamily \label{class_finger_printer_acd22247e08ff34048cfa55eb60148be1} 
+Finger\+Printer\+::\+Finger\+Printer (\begin{DoxyParamCaption}\item[{int}]{frame\+Size}{ = {\ttfamily 2048}, }\item[{int}]{hop\+Size}{ = {\ttfamily 256}, }\item[{double}]{peak\+Threshold}{ = {\ttfamily 4.0}, }\item[{int}]{neighborhood\+Time\+Radius}{ = {\ttfamily 1}, }\item[{int}]{neighborhood\+Frequency\+Radius}{ = {\ttfamily 8}, }\item[{int}]{target\+Zone\+Time\+Offset}{ = {\ttfamily 1}, }\item[{int}]{target\+Zone\+Time\+Width}{ = {\ttfamily 20}, }\item[{int}]{target\+Zone\+Frequency\+Width}{ = {\ttfamily 100}, }\item[{int}]{max\+Pairs\+Per\+Peak}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_finger_printer}{Finger\+Printer} with the given processing parameters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em frame\+Size} & Number of samples in each FFT frame \\
+\hline
+{\em hop\+Size} & Number of samples advanced between consecutive frames \\
+\hline
+{\em peak\+Threshold} & Minimum magnitude required for a point to be considered a candidate peak \\
+\hline
+{\em neighborhood\+Time\+Radius} & Time radius used when checking if a point is a local maximum \\
+\hline
+{\em neighborhood\+Frequency\+Radius} & Frequency radius used when checking if a point is a local maximum \\
+\hline
+{\em target\+Zone\+Time\+Offset} & Number of frames after an anchor peak before the target zone begins \\
+\hline
+{\em target\+Zone\+Time\+Width} & Width of the target zone in the time dimension \\
+\hline
+{\em target\+Zone\+Frequency\+Width} & Allowed frequency distance above and below an anchor peak for target pairing \\
+\hline
+{\em max\+Pairs\+Per\+Peak} & Maximum number of fingerprint pairs generated from a single anchor peak\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & If any parameter is invalid\\
+\hline
+\end{DoxyExceptions}
+Initializes all configuration values used throughout the fingerprinting pipeline and validates them to ensure they fall within acceptable ranges. Invalid values will cause construction to fail immediately with an exception.
+
+
+\begin{DoxyParams}{Parameters}
+{\em frame\+Size} & Number of samples in each FFT frame \\
+\hline
+{\em hop\+Size} & Number of samples advanced between consecutive frames \\
+\hline
+{\em peak\+Threshold} & Minimum magnitude required for a point to be considered a candidate peak \\
+\hline
+{\em neighborhood\+Time\+Radius} & Time radius used when checking if a point is a local maximum \\
+\hline
+{\em neighborhood\+Frequency\+Radius} & Frequency radius used when checking if a point is a local maximum \\
+\hline
+{\em target\+Zone\+Time\+Offset} & Number of frames after an anchor peak before the target zone begins \\
+\hline
+{\em target\+Zone\+Time\+Width} & Width of the target zone in the time dimension \\
+\hline
+{\em target\+Zone\+Frequency\+Width} & Allowed frequency distance above and below an anchor peak for target pairing \\
+\hline
+{\em max\+Pairs\+Per\+Peak} & Maximum number of fingerprint pairs generated from a single anchor peak\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & If any parameter is invalid \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{doc-func-members}
+\Hypertarget{class_finger_printer_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_finger_printer_abb7651ef0f744819e349658b044fdbb6}\index{FingerPrinter@{FingerPrinter}!applyHannWindow@{applyHannWindow}}
+\index{applyHannWindow@{applyHannWindow}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{applyHannWindow()}{applyHannWindow()}}
+{\footnotesize\ttfamily \label{class_finger_printer_abb7651ef0f744819e349658b044fdbb6} 
+void Finger\+Printer\+::apply\+Hann\+Window (\begin{DoxyParamCaption}\item[{std\+::vector$<$ double $>$ \&}]{frame}{}\end{DoxyParamCaption}) const}
+
+
+
+Applies a Hann window to a frame in place. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em frame} & Audio frame to be windowed\\
+\hline
+\end{DoxyParams}
+This reduces edge discontinuities before FFT processing and helps reduce spectral leakage in the resulting frequency-\/domain representation.
+
+
+\begin{DoxyParams}{Parameters}
+{\em frame} & Audio frame to be windowed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_finger_printer_a6545ec7fe406007c975185aef4b960a4}\index{FingerPrinter@{FingerPrinter}!computeHash@{computeHash}}
+\index{computeHash@{computeHash}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{computeHash()}{computeHash()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a6545ec7fe406007c975185aef4b960a4} 
+std\+::size\+\_\+t Finger\+Printer\+::compute\+Hash (\begin{DoxyParamCaption}\item[{int}]{anchor\+Frequency}{, }\item[{int}]{target\+Frequency}{, }\item[{int}]{delta\+Time}{}\end{DoxyParamCaption}) const}
+
+
+
+Computes a hash from an anchor-\/target peak pair. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em anchor\+Frequency} & Frequency bin of the anchor peak \\
+\hline
+{\em target\+Frequency} & Frequency bin of the target peak \\
+\hline
+{\em delta\+Time} & Time difference between target and anchor peaks \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Hash value representing the peak pair
+\end{DoxyReturn}
+Packs the anchor frequency, target frequency, and delta time into a single integer value that can be used for efficient fingerprint storage and comparison.
+
+
+\begin{DoxyParams}{Parameters}
+{\em anchor\+Frequency} & Frequency bin of the anchor peak \\
+\hline
+{\em target\+Frequency} & Frequency bin of the target peak \\
+\hline
+{\em delta\+Time} & Time difference between target and anchor peaks \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Hash value representing the peak pair 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a529364e3470c9a6d11a210277d7d2d4d}\index{FingerPrinter@{FingerPrinter}!computeMagnitudeSpectrogram@{computeMagnitudeSpectrogram}}
+\index{computeMagnitudeSpectrogram@{computeMagnitudeSpectrogram}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{computeMagnitudeSpectrogram()}{computeMagnitudeSpectrogram()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a529364e3470c9a6d11a210277d7d2d4d} 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ Finger\+Printer\+::compute\+Magnitude\+Spectrogram (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{audio\+Samples}{}\end{DoxyParamCaption}) const}
+
+
+
+Computes a magnitude spectrogram from raw audio samples. 
+
+The input audio is divided into overlapping frames, windowed, and transformed into the frequency domain using FFTW3.
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A 2D vector representing the magnitude spectrogram
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::runtime\+\_\+error} & If FFTW buffer allocation or FFT plan creation fails\\
+\hline
+\end{DoxyExceptions}
+The audio is divided into overlapping frames, each frame is windowed using a Hann window, transformed using FFTW, and converted into a vector of magnitudes. The result is a two dimensional spectrogram indexed by time and frequency.
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A 2D vector representing the magnitude spectrogram
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::runtime\+\_\+error} & If FFTW buffer allocation or FFT plan creation fails \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_finger_printer_ac64ae6a4774a52d98a704c221cc3132a}\index{FingerPrinter@{FingerPrinter}!createFingerprints@{createFingerprints}}
+\index{createFingerprints@{createFingerprints}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{createFingerprints()}{createFingerprints()}}
+{\footnotesize\ttfamily \label{class_finger_printer_ac64ae6a4774a52d98a704c221cc3132a} 
+std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ Finger\+Printer\+::create\+Fingerprints (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{audio\+Samples}{}\end{DoxyParamCaption}) const}
+
+
+
+Runs the complete fingerprinting pipeline on a block of audio samples. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of generated fingerprints
+\end{DoxyReturn}
+This function takes raw audio input, converts it into a magnitude spectrogram, detects strong local peaks, and then generates fingerprint hashes by pairing peaks within configured target zones.
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of generated fingerprints 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_af0a7013fd05abcf5ecad909c0d450977}\index{FingerPrinter@{FingerPrinter}!findPeaks@{findPeaks}}
+\index{findPeaks@{findPeaks}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{findPeaks()}{findPeaks()}}
+{\footnotesize\ttfamily \label{class_finger_printer_af0a7013fd05abcf5ecad909c0d450977} 
+std\+::vector$<$ \mbox{\hyperlink{struct_peak}{Peak}} $>$ Finger\+Printer\+::find\+Peaks (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \&}]{spectrogram}{}\end{DoxyParamCaption}) const}
+
+
+
+Detects strong local peaks in a spectrogram. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em spectrogram} & Magnitude spectrogram to analyze \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of detected \doxylink{struct_peak}{Peak} objects
+\end{DoxyReturn}
+This function scans every time-\/frequency coordinate in the spectrogram, discards values below the configured peak threshold, and retains only those points that are strict local maxima within their surrounding neighborhood.
+
+
+\begin{DoxyParams}{Parameters}
+{\em spectrogram} & Magnitude spectrogram to analyze \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of detected \doxylink{struct_peak}{Peak} objects 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a6d80be6460533515b81656f345ef0204}\index{FingerPrinter@{FingerPrinter}!generateHashes@{generateHashes}}
+\index{generateHashes@{generateHashes}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{generateHashes()}{generateHashes()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a6d80be6460533515b81656f345ef0204} 
+std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ Finger\+Printer\+::generate\+Hashes (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{struct_peak}{Peak}} $>$ \&}]{peaks}{}\end{DoxyParamCaption}) const}
+
+
+
+Generates fingerprint hashes by pairing anchor peaks with target peaks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em peaks} & Vector of detected spectrogram peaks \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of generated \doxylink{struct_fingerprint}{Fingerprint} objects
+\end{DoxyReturn}
+Each peak is treated as a possible anchor. Later peaks are examined to determine whether they fall inside the anchor\textquotesingle{}s target zone in both time and frequency. Valid anchor-\/target pairs are converted into hash-\/based fingerprints.
+
+
+\begin{DoxyParams}{Parameters}
+{\em peaks} & Vector of detected spectrogram peaks \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of generated \doxylink{struct_fingerprint}{Fingerprint} objects 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a74825a4963096a08e10c0f5d93384078}\index{FingerPrinter@{FingerPrinter}!getFrameSize@{getFrameSize}}
+\index{getFrameSize@{getFrameSize}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getFrameSize()}{getFrameSize()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a74825a4963096a08e10c0f5d93384078} 
+int Finger\+Printer\+::get\+Frame\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the configured FFT frame size. 
+
+\begin{DoxyReturn}{Returns}
+Number of samples per frame 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_add53da7a3b68e7011a29e1171f3c3ac5}\index{FingerPrinter@{FingerPrinter}!getHopSize@{getHopSize}}
+\index{getHopSize@{getHopSize}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getHopSize()}{getHopSize()}}
+{\footnotesize\ttfamily \label{class_finger_printer_add53da7a3b68e7011a29e1171f3c3ac5} 
+int Finger\+Printer\+::get\+Hop\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the configured hop size. 
+
+\begin{DoxyReturn}{Returns}
+Number of samples advanced between frames 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a3aef64fce669e0ac9fcb77f2150f61fa}\index{FingerPrinter@{FingerPrinter}!getMaxPairsPerPeak@{getMaxPairsPerPeak}}
+\index{getMaxPairsPerPeak@{getMaxPairsPerPeak}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getMaxPairsPerPeak()}{getMaxPairsPerPeak()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a3aef64fce669e0ac9fcb77f2150f61fa} 
+int Finger\+Printer\+::get\+Max\+Pairs\+Per\+Peak (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the maximum number of target pairs allowed per anchor peak. 
+
+\begin{DoxyReturn}{Returns}
+Maximum number of anchor-\/target pairs per anchor 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a21e5c4a151c58a58b7a7beaa76b8d134}\index{FingerPrinter@{FingerPrinter}!getNeighborhoodFrequencyRadius@{getNeighborhoodFrequencyRadius}}
+\index{getNeighborhoodFrequencyRadius@{getNeighborhoodFrequencyRadius}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getNeighborhoodFrequencyRadius()}{getNeighborhoodFrequencyRadius()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a21e5c4a151c58a58b7a7beaa76b8d134} 
+int Finger\+Printer\+::get\+Neighborhood\+Frequency\+Radius (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the frequency radius used for local maximum checks. 
+
+\begin{DoxyReturn}{Returns}
+Frequency neighborhood radius 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a5ef7c7228d6aaf85dfbe5dbeda1db0bc}\index{FingerPrinter@{FingerPrinter}!getNeighborhoodTimeRadius@{getNeighborhoodTimeRadius}}
+\index{getNeighborhoodTimeRadius@{getNeighborhoodTimeRadius}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getNeighborhoodTimeRadius()}{getNeighborhoodTimeRadius()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a5ef7c7228d6aaf85dfbe5dbeda1db0bc} 
+int Finger\+Printer\+::get\+Neighborhood\+Time\+Radius (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the time radius used for local maximum checks. 
+
+\begin{DoxyReturn}{Returns}
+Time neighborhood radius 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_acd7ffb2aae7d23fc69e8d15ad63d5e9e}\index{FingerPrinter@{FingerPrinter}!getPeakThreshold@{getPeakThreshold}}
+\index{getPeakThreshold@{getPeakThreshold}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getPeakThreshold()}{getPeakThreshold()}}
+{\footnotesize\ttfamily \label{class_finger_printer_acd7ffb2aae7d23fc69e8d15ad63d5e9e} 
+double Finger\+Printer\+::get\+Peak\+Threshold (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the peak detection threshold. 
+
+\begin{DoxyReturn}{Returns}
+Minimum magnitude required for peak detection 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a4014910b3d0e7c74efcbfdbbcad5a666}\index{FingerPrinter@{FingerPrinter}!getTargetZoneFrequencyWidth@{getTargetZoneFrequencyWidth}}
+\index{getTargetZoneFrequencyWidth@{getTargetZoneFrequencyWidth}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getTargetZoneFrequencyWidth()}{getTargetZoneFrequencyWidth()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a4014910b3d0e7c74efcbfdbbcad5a666} 
+int Finger\+Printer\+::get\+Target\+Zone\+Frequency\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the width of the target zone in frequency. 
+
+\begin{DoxyReturn}{Returns}
+Target zone frequency width in FFT bins 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a19345124a818d240e9eea45e206fe25b}\index{FingerPrinter@{FingerPrinter}!getTargetZoneTimeOffset@{getTargetZoneTimeOffset}}
+\index{getTargetZoneTimeOffset@{getTargetZoneTimeOffset}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getTargetZoneTimeOffset()}{getTargetZoneTimeOffset()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a19345124a818d240e9eea45e206fe25b} 
+int Finger\+Printer\+::get\+Target\+Zone\+Time\+Offset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the time offset where the target zone begins. 
+
+\begin{DoxyReturn}{Returns}
+Target zone start offset in frames 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a2d544c54ad3e9ebb780db2f3ca6be9c7}\index{FingerPrinter@{FingerPrinter}!getTargetZoneTimeWidth@{getTargetZoneTimeWidth}}
+\index{getTargetZoneTimeWidth@{getTargetZoneTimeWidth}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{getTargetZoneTimeWidth()}{getTargetZoneTimeWidth()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a2d544c54ad3e9ebb780db2f3ca6be9c7} 
+int Finger\+Printer\+::get\+Target\+Zone\+Time\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the width of the target zone in time. 
+
+\begin{DoxyReturn}{Returns}
+Target zone time width in frames 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_a5404f95fe6c84a4418440d0f5c1d035b}\index{FingerPrinter@{FingerPrinter}!isLocalMaximum@{isLocalMaximum}}
+\index{isLocalMaximum@{isLocalMaximum}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{isLocalMaximum()}{isLocalMaximum()}}
+{\footnotesize\ttfamily \label{class_finger_printer_a5404f95fe6c84a4418440d0f5c1d035b} 
+bool Finger\+Printer\+::is\+Local\+Maximum (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \&}]{spectrogram}{, }\item[{int}]{center\+Time}{, }\item[{int}]{center\+Frequency}{}\end{DoxyParamCaption}) const}
+
+
+
+Determines whether a spectrogram point is a local maximum. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em spectrogram} & Magnitude spectrogram being analyzed \\
+\hline
+{\em center\+Time} & Time index of the candidate point \\
+\hline
+{\em center\+Frequency} & Frequency-\/bin index of the candidate point \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the point is a local maximum, otherwise false
+\end{DoxyReturn}
+Examines all neighboring points within the configured time and frequency radii and returns true only if the candidate point is strictly greater than all other points in that neighborhood.
+
+
+\begin{DoxyParams}{Parameters}
+{\em spectrogram} & Magnitude spectrogram being analyzed \\
+\hline
+{\em center\+Time} & Time index of the candidate point \\
+\hline
+{\em center\+Frequency} & Frequency-\/bin index of the candidate point \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the point is a local maximum, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_finger_printer_ae0b986cebbe837c9c2ef67b756804144}\index{FingerPrinter@{FingerPrinter}!splitIntoFrames@{splitIntoFrames}}
+\index{splitIntoFrames@{splitIntoFrames}!FingerPrinter@{FingerPrinter}}
+\doxysubsubsection{\texorpdfstring{splitIntoFrames()}{splitIntoFrames()}}
+{\footnotesize\ttfamily \label{class_finger_printer_ae0b986cebbe837c9c2ef67b756804144} 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ Finger\+Printer\+::split\+Into\+Frames (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{audio\+Samples}{}\end{DoxyParamCaption}) const}
+
+
+
+Splits raw audio samples into overlapping frames. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of frames, where each frame is a vector of samples
+\end{DoxyReturn}
+The audio signal is divided into fixed-\/size frames using the configured hop size. Each frame contains frame\+Size samples and is suitable for subsequent FFT analysis.
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Raw time-\/domain audio samples \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of frames, where each frame is a vector of samples 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_finger_printer_8h}{Finger\+Printer.\+h}}\item 
+src/\mbox{\hyperlink{_finger_printer_8cpp}{Finger\+Printer.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,424 @@
+\doxysection{Microphone\+Recorder Class Reference}
+\hypertarget{class_microphone_recorder}{}\label{class_microphone_recorder}\index{MicrophoneRecorder@{MicrophoneRecorder}}
+
+
+Handles microphone recording and audio buffering.  
+
+
+
+
+{\ttfamily \#include $<$Microphone\+Recorder.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Device}}
+\begin{DoxyCompactList}\small\item\em Represents one selectable microphone device. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_microphone_recorder_aee3467c23e28f2e52a98c8a233dc24f4}{Microphone\+Recorder}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a new \doxylink{class_microphone_recorder}{Microphone\+Recorder} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_microphone_recorder_a6d8b59d7147c54b9f07d25a86fe82efa}{\texorpdfstring{$\sim$}{\string~}\+Microphone\+Recorder}} ()
+\begin{DoxyCompactList}\small\item\em Destroys the \doxylink{class_microphone_recorder}{Microphone\+Recorder} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_a636b7f8e994a305c2c12ce4340d3873b}{initialize}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Port\+Audio system and detects a microphone. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Device}} $>$ \mbox{\hyperlink{class_microphone_recorder_aebe829b2ce35625304d0f301b0c58e2b}{list\+Available\+Microphones}} ()
+\begin{DoxyCompactList}\small\item\em Returns all currently available input microphones. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_aec98f475d77cfbe2592cbe184e396231}{select\+Microphone}} (int device\+Index)
+\begin{DoxyCompactList}\small\item\em Selects a microphone by Port\+Audio device index. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_a25645c0a1b875cc43e6bb01a6cc8e81c}{microphone\+Available}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether a microphone is available. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_ac98bb8b1c54ced377fa08ba520ce1368}{start\+Recording}} ()
+\begin{DoxyCompactList}\small\item\em Starts capturing audio from the microphone. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_microphone_recorder_a41dd7919e61739a382a0e495e706aa04}{stop\+Recording}} ()
+\begin{DoxyCompactList}\small\item\em Stops recording audio. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_microphone_recorder_a36b2f4665fbbd3914ce3d63940b3b122}{shutdown}} ()
+\begin{DoxyCompactList}\small\item\em Terminates Port\+Audio and releases resources. \end{DoxyCompactList}\item 
+const std\+::vector$<$ float $>$ \& \mbox{\hyperlink{class_microphone_recorder_ab2d064186cf30f0ce14337cb207e001a}{get\+Buffer}} () const
+\begin{DoxyCompactList}\small\item\em Returns the recorded audio buffer. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_afe4812b42d70d5b826e3e62bed73ab3c}{is\+Recording}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether recording is currently active. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_microphone_recorder_a7a0d088c4f0dfe81bb1e6cad4f4117ac}{get\+Selected\+Microphone\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Returns the name of the selected microphone. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_microphone_recorder_a12859a2ba0cbf778ef772333de2528ba}{get\+Last\+Error}} () const
+\begin{DoxyCompactList}\small\item\em Returns the most recent error message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_microphone_recorder_a90e3a200a2e47ae0e6d82e430e947af9}{find\+Default\+Microphone}} ()
+\begin{DoxyCompactList}\small\item\em Finds and selects the default microphone device. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_microphone_recorder_a5de6023d6b6147b696ec9fbc998c6e2a}{initialize\+Port\+Audio}} ()
+\begin{DoxyCompactList}\small\item\em Initializes Port\+Audio once for this recorder instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{class_microphone_recorder_ad9ea94faa265d44e75ca608ef918f933}{audio\+Callback}} (const void \texorpdfstring{$\ast$}{*}input\+Buffer, void \texorpdfstring{$\ast$}{*}output\+Buffer, unsigned long frames\+Per\+Buffer, const Pa\+Stream\+Callback\+Time\+Info \texorpdfstring{$\ast$}{*}time\+Info, Pa\+Stream\+Callback\+Flags status\+Flags, void \texorpdfstring{$\ast$}{*}user\+Data)
+\begin{DoxyCompactList}\small\item\em Port\+Audio callback function used to capture audio samples. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_microphone_recorder_aea9089d076e979ab6d34855040d18057}\label{class_microphone_recorder_aea9089d076e979ab6d34855040d18057} 
+Pa\+Stream \texorpdfstring{$\ast$}{*} {\bfseries stream\+\_\+}
+\begin{DoxyCompactList}\small\item\em Port\+Audio stream pointer. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_a944de815c7844a43a8913bec99825a83}\label{class_microphone_recorder_a944de815c7844a43a8913bec99825a83} 
+Pa\+Device\+Index {\bfseries input\+Device\+\_\+}
+\begin{DoxyCompactList}\small\item\em Selected input device index. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_a5f0645b940d6409190e7afa9e62a0a2e}\label{class_microphone_recorder_a5f0645b940d6409190e7afa9e62a0a2e} 
+std\+::vector$<$ float $>$ {\bfseries audio\+Buffer\+\_\+}
+\begin{DoxyCompactList}\small\item\em Buffer storing recorded audio samples. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_ae02c9f5f60c42538cc2c9684c861f579}\label{class_microphone_recorder_ae02c9f5f60c42538cc2c9684c861f579} 
+std\+::atomic$<$ bool $>$ {\bfseries recording\+\_\+}
+\begin{DoxyCompactList}\small\item\em Indicates whether recording is active. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_a4e89327d1f88473d563c33f5253513f5}\label{class_microphone_recorder_a4e89327d1f88473d563c33f5253513f5} 
+bool {\bfseries initialized\+\_\+}
+\begin{DoxyCompactList}\small\item\em Indicates whether Port\+Audio has been initialized. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_ad669fb282029193b125bb06151d24dfa}\label{class_microphone_recorder_ad669fb282029193b125bb06151d24dfa} 
+std\+::string {\bfseries selected\+Mic\+Name\+\_\+}
+\begin{DoxyCompactList}\small\item\em Name of the selected microphone. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_a9ce4e6fb70f60112e18dadd0e0ad10ce}\label{class_microphone_recorder_a9ce4e6fb70f60112e18dadd0e0ad10ce} 
+std\+::string {\bfseries last\+Error\+\_\+}
+\begin{DoxyCompactList}\small\item\em Last recorded error message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_microphone_recorder_a06c93b361661d3a5fc98aec615326544}\label{class_microphone_recorder_a06c93b361661d3a5fc98aec615326544} 
+static constexpr double {\bfseries k\+Sample\+Rate} = 44100.\+0
+\begin{DoxyCompactList}\small\item\em Audio sample rate. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_afec45a60e2706f6c4cd58c37b04fa23b}\label{class_microphone_recorder_afec45a60e2706f6c4cd58c37b04fa23b} 
+static constexpr unsigned long {\bfseries k\+Frames\+Per\+Buffer} = 256
+\begin{DoxyCompactList}\small\item\em Frames processed per audio callback. \end{DoxyCompactList}\item 
+\Hypertarget{class_microphone_recorder_abd43ece06ec34131a756914a9f374468}\label{class_microphone_recorder_abd43ece06ec34131a756914a9f374468} 
+static constexpr int {\bfseries k\+Channels} = 1
+\begin{DoxyCompactList}\small\item\em Number of audio channels. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles microphone recording and audio buffering. 
+
+The \doxylink{class_microphone_recorder}{Microphone\+Recorder} class encapsulates all interactions with the Port\+Audio API. It manages initialization, device detection, recording control, and storage of captured audio samples. 
+
+\label{doc-constructors}
+\Hypertarget{class_microphone_recorder_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_microphone_recorder_aee3467c23e28f2e52a98c8a233dc24f4}\index{MicrophoneRecorder@{MicrophoneRecorder}!MicrophoneRecorder@{MicrophoneRecorder}}
+\index{MicrophoneRecorder@{MicrophoneRecorder}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{MicrophoneRecorder()}{MicrophoneRecorder()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_aee3467c23e28f2e52a98c8a233dc24f4} 
+Microphone\+Recorder\+::\+Microphone\+Recorder (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a new \doxylink{class_microphone_recorder}{Microphone\+Recorder} object. 
+
+Constructs a \doxylink{class_microphone_recorder}{Microphone\+Recorder} object.
+
+Initializes internal variables and sets default states for the audio stream and device configuration. \Hypertarget{class_microphone_recorder_a6d8b59d7147c54b9f07d25a86fe82efa}\index{MicrophoneRecorder@{MicrophoneRecorder}!````~MicrophoneRecorder@{\texorpdfstring{$\sim$}{\string~}MicrophoneRecorder}}
+\index{````~MicrophoneRecorder@{\texorpdfstring{$\sim$}{\string~}MicrophoneRecorder}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}MicrophoneRecorder()}{\string~MicrophoneRecorder()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a6d8b59d7147c54b9f07d25a86fe82efa} 
+Microphone\+Recorder\+::\texorpdfstring{$\sim$}{\string~}\+Microphone\+Recorder (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Destroys the \doxylink{class_microphone_recorder}{Microphone\+Recorder} object. 
+
+Destructor for \doxylink{class_microphone_recorder}{Microphone\+Recorder}.
+
+Ensures that recording is stopped and Port\+Audio is properly terminated.
+
+Ensures that the audio system is properly shut down and any active recording stream is closed. 
+
+\label{doc-func-members}
+\Hypertarget{class_microphone_recorder_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_microphone_recorder_ad9ea94faa265d44e75ca608ef918f933}\index{MicrophoneRecorder@{MicrophoneRecorder}!audioCallback@{audioCallback}}
+\index{audioCallback@{audioCallback}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{audioCallback()}{audioCallback()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_ad9ea94faa265d44e75ca608ef918f933} 
+int Microphone\+Recorder\+::audio\+Callback (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{input\+Buffer}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{output\+Buffer}{, }\item[{unsigned long}]{frames\+Per\+Buffer}{, }\item[{const Pa\+Stream\+Callback\+Time\+Info \texorpdfstring{$\ast$}{*}}]{time\+Info}{, }\item[{Pa\+Stream\+Callback\+Flags}]{status\+Flags}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Port\+Audio callback function used to capture audio samples. 
+
+Port\+Audio callback used to capture incoming audio samples.
+
+This function is called automatically by the Port\+Audio engine whenever audio input is available.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+Buffer} & pointer to microphone audio data \\
+\hline
+{\em output\+Buffer} & unused output buffer \\
+\hline
+{\em frames\+Per\+Buffer} & number of frames available \\
+\hline
+{\em time\+Info} & timing information from Port\+Audio \\
+\hline
+{\em status\+Flags} & stream status flags \\
+\hline
+{\em user\+Data} & pointer to \doxylink{class_microphone_recorder}{Microphone\+Recorder} instance\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pa\+Continue to continue recording
+\end{DoxyReturn}
+This function is automatically called by Port\+Audio whenever new audio frames are available from the microphone.
+
+The captured audio data is appended to the internal buffer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+Buffer} & pointer to incoming microphone samples \\
+\hline
+{\em output\+Buffer} & unused output buffer \\
+\hline
+{\em frames\+Per\+Buffer} & number of audio frames provided \\
+\hline
+{\em time\+Info} & timing information from Port\+Audio \\
+\hline
+{\em status\+Flags} & status flags describing stream state \\
+\hline
+{\em user\+Data} & pointer to the \doxylink{class_microphone_recorder}{Microphone\+Recorder} instance\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pa\+Continue to continue recording 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a90e3a200a2e47ae0e6d82e430e947af9}\index{MicrophoneRecorder@{MicrophoneRecorder}!findDefaultMicrophone@{findDefaultMicrophone}}
+\index{findDefaultMicrophone@{findDefaultMicrophone}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{findDefaultMicrophone()}{findDefaultMicrophone()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a90e3a200a2e47ae0e6d82e430e947af9} 
+bool Microphone\+Recorder\+::find\+Default\+Microphone (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Finds and selects the default microphone device. 
+
+Finds and selects the system\textquotesingle{}s default microphone.
+
+\begin{DoxyReturn}{Returns}
+true if a microphone is found 
+
+false otherwise
+\end{DoxyReturn}
+Uses the Port\+Audio API to retrieve the default input device.
+
+\begin{DoxyReturn}{Returns}
+true if a valid microphone is found 
+
+false if no suitable input device exists 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_ab2d064186cf30f0ce14337cb207e001a}\index{MicrophoneRecorder@{MicrophoneRecorder}!getBuffer@{getBuffer}}
+\index{getBuffer@{getBuffer}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{getBuffer()}{getBuffer()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_ab2d064186cf30f0ce14337cb207e001a} 
+const std\+::vector$<$ float $>$ \& Microphone\+Recorder\+::get\+Buffer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the recorded audio buffer. 
+
+Returns the buffer containing recorded audio samples.
+
+\begin{DoxyReturn}{Returns}
+const std\+::vector$<$float$>$\& reference to the audio sample buffer
+
+reference to the audio sample buffer 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a12859a2ba0cbf778ef772333de2528ba}\index{MicrophoneRecorder@{MicrophoneRecorder}!getLastError@{getLastError}}
+\index{getLastError@{getLastError}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{getLastError()}{getLastError()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a12859a2ba0cbf778ef772333de2528ba} 
+const char \texorpdfstring{$\ast$}{*} Microphone\+Recorder\+::get\+Last\+Error (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the most recent error message. 
+
+\begin{DoxyReturn}{Returns}
+const char\texorpdfstring{$\ast$}{*} error description
+
+error message string 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a7a0d088c4f0dfe81bb1e6cad4f4117ac}\index{MicrophoneRecorder@{MicrophoneRecorder}!getSelectedMicrophoneName@{getSelectedMicrophoneName}}
+\index{getSelectedMicrophoneName@{getSelectedMicrophoneName}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{getSelectedMicrophoneName()}{getSelectedMicrophoneName()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a7a0d088c4f0dfe81bb1e6cad4f4117ac} 
+const char \texorpdfstring{$\ast$}{*} Microphone\+Recorder\+::get\+Selected\+Microphone\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the name of the selected microphone. 
+
+\begin{DoxyReturn}{Returns}
+const char\texorpdfstring{$\ast$}{*} microphone name
+
+microphone device name 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a636b7f8e994a305c2c12ce4340d3873b}\index{MicrophoneRecorder@{MicrophoneRecorder}!initialize@{initialize}}
+\index{initialize@{initialize}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a636b7f8e994a305c2c12ce4340d3873b} 
+bool Microphone\+Recorder\+::initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Port\+Audio system and detects a microphone. 
+
+\begin{DoxyReturn}{Returns}
+true if initialization succeeds 
+
+false if initialization fails or no microphone is found
+\end{DoxyReturn}
+This function initializes Port\+Audio and attempts to locate the system\textquotesingle{}s default input device (microphone).
+
+\begin{DoxyReturn}{Returns}
+true if initialization and microphone detection succeed 
+
+false if initialization fails or no microphone is found 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a5de6023d6b6147b696ec9fbc998c6e2a}\index{MicrophoneRecorder@{MicrophoneRecorder}!initializePortAudio@{initializePortAudio}}
+\index{initializePortAudio@{initializePortAudio}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{initializePortAudio()}{initializePortAudio()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a5de6023d6b6147b696ec9fbc998c6e2a} 
+bool Microphone\+Recorder\+::initialize\+Port\+Audio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Initializes Port\+Audio once for this recorder instance. 
+
+\begin{DoxyReturn}{Returns}
+true if Port\+Audio is initialized 
+
+false if initialization fails 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_afe4812b42d70d5b826e3e62bed73ab3c}\index{MicrophoneRecorder@{MicrophoneRecorder}!isRecording@{isRecording}}
+\index{isRecording@{isRecording}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{isRecording()}{isRecording()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_afe4812b42d70d5b826e3e62bed73ab3c} 
+bool Microphone\+Recorder\+::is\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks whether recording is currently active. 
+
+Indicates whether recording is currently active.
+
+\begin{DoxyReturn}{Returns}
+true if recording 
+
+false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_aebe829b2ce35625304d0f301b0c58e2b}\index{MicrophoneRecorder@{MicrophoneRecorder}!listAvailableMicrophones@{listAvailableMicrophones}}
+\index{listAvailableMicrophones@{listAvailableMicrophones}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{listAvailableMicrophones()}{listAvailableMicrophones()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_aebe829b2ce35625304d0f301b0c58e2b} 
+std\+::vector$<$ \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Recorder\+::\+Microphone\+Device}} $>$ Microphone\+Recorder\+::list\+Available\+Microphones (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Returns all currently available input microphones. 
+
+\begin{DoxyReturn}{Returns}
+vector of selectable microphone devices 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a25645c0a1b875cc43e6bb01a6cc8e81c}\index{MicrophoneRecorder@{MicrophoneRecorder}!microphoneAvailable@{microphoneAvailable}}
+\index{microphoneAvailable@{microphoneAvailable}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{microphoneAvailable()}{microphoneAvailable()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a25645c0a1b875cc43e6bb01a6cc8e81c} 
+bool Microphone\+Recorder\+::microphone\+Available (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks whether a microphone is available. 
+
+\begin{DoxyReturn}{Returns}
+true if a valid microphone exists 
+
+false otherwise
+\end{DoxyReturn}
+Verifies that the recorder has been initialized and that the selected input device supports at least one channel.
+
+\begin{DoxyReturn}{Returns}
+true if a microphone is available 
+
+false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_aec98f475d77cfbe2592cbe184e396231}\index{MicrophoneRecorder@{MicrophoneRecorder}!selectMicrophone@{selectMicrophone}}
+\index{selectMicrophone@{selectMicrophone}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{selectMicrophone()}{selectMicrophone()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_aec98f475d77cfbe2592cbe184e396231} 
+bool Microphone\+Recorder\+::select\+Microphone (\begin{DoxyParamCaption}\item[{int}]{device\+Index}{}\end{DoxyParamCaption})}
+
+
+
+Selects a microphone by Port\+Audio device index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em device\+Index} & Port\+Audio input device index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if selection succeeds 
+
+false if the index is invalid or device is not an input 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a36b2f4665fbbd3914ce3d63940b3b122}\index{MicrophoneRecorder@{MicrophoneRecorder}!shutdown@{shutdown}}
+\index{shutdown@{shutdown}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{shutdown()}{shutdown()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a36b2f4665fbbd3914ce3d63940b3b122} 
+void Microphone\+Recorder\+::shutdown (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Terminates Port\+Audio and releases resources. 
+
+Shuts down the audio system.
+
+Stops any active recording and terminates Port\+Audio. \Hypertarget{class_microphone_recorder_ac98bb8b1c54ced377fa08ba520ce1368}\index{MicrophoneRecorder@{MicrophoneRecorder}!startRecording@{startRecording}}
+\index{startRecording@{startRecording}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{startRecording()}{startRecording()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_ac98bb8b1c54ced377fa08ba520ce1368} 
+bool Microphone\+Recorder\+::start\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Starts capturing audio from the microphone. 
+
+Starts recording audio from the microphone.
+
+Audio samples will be written into the internal buffer.
+
+\begin{DoxyReturn}{Returns}
+true if recording successfully starts 
+
+false if recording fails
+\end{DoxyReturn}
+Opens a Port\+Audio input stream and begins capturing audio samples. Captured samples will be written to the internal buffer.
+
+\begin{DoxyReturn}{Returns}
+true if recording successfully starts 
+
+false if recording fails 
+\end{DoxyReturn}
+\Hypertarget{class_microphone_recorder_a41dd7919e61739a382a0e495e706aa04}\index{MicrophoneRecorder@{MicrophoneRecorder}!stopRecording@{stopRecording}}
+\index{stopRecording@{stopRecording}!MicrophoneRecorder@{MicrophoneRecorder}}
+\doxysubsubsection{\texorpdfstring{stopRecording()}{stopRecording()}}
+{\footnotesize\ttfamily \label{class_microphone_recorder_a41dd7919e61739a382a0e495e706aa04} 
+void Microphone\+Recorder\+::stop\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Stops recording audio. 
+
+The audio stream is closed and recording state is reset.
+
+Stops and closes the active Port\+Audio stream. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_microphone_recorder_8h}{Microphone\+Recorder.\+h}}\item 
+src/\mbox{\hyperlink{_microphone_recorder_8cpp}{Microphone\+Recorder.\+cpp}}\end{DoxyCompactItemize}

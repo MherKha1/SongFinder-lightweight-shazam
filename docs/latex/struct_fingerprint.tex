@@ -1,0 +1,89 @@
+\doxysection{Fingerprint Struct Reference}
+\hypertarget{struct_fingerprint}{}\label{struct_fingerprint}\index{Fingerprint@{Fingerprint}}
+
+
+Represents one generated fingerprint from an anchor-\/target peak pair.  
+
+
+
+
+{\ttfamily \#include $<$Finger\+Print.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_fingerprint_a9082ad16937f4537caff52efddc1b34f}{Fingerprint}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a default \doxylink{struct_fingerprint}{Fingerprint}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_fingerprint_add5682271b14a76b09bdae8246556ff3}{Fingerprint}} (int anchor\+Time, int anchor\+Frequency, int target\+Time, int target\+Frequency, int delta\+Time, std\+::size\+\_\+t hash\+Value)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{struct_fingerprint}{Fingerprint} with explicit values. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{struct_fingerprint_ab3e850edb32a10a5fb75396dfdddb83b}\label{struct_fingerprint_ab3e850edb32a10a5fb75396dfdddb83b} 
+int {\bfseries anchor\+Time}
+\item 
+\Hypertarget{struct_fingerprint_a934904cf49c36e4612751193b17ffcb3}\label{struct_fingerprint_a934904cf49c36e4612751193b17ffcb3} 
+int {\bfseries anchor\+Frequency}
+\item 
+\Hypertarget{struct_fingerprint_afda93251bf2226e10731979c8e3c8ff6}\label{struct_fingerprint_afda93251bf2226e10731979c8e3c8ff6} 
+int {\bfseries target\+Time}
+\item 
+\Hypertarget{struct_fingerprint_abe211f063cc0f2897f3973182e20b671}\label{struct_fingerprint_abe211f063cc0f2897f3973182e20b671} 
+int {\bfseries target\+Frequency}
+\item 
+\Hypertarget{struct_fingerprint_a5089030842de78661c391d15d5c713c2}\label{struct_fingerprint_a5089030842de78661c391d15d5c713c2} 
+int {\bfseries delta\+Time}
+\item 
+\Hypertarget{struct_fingerprint_a0d3687706284d38fdea315dc35d7c23e}\label{struct_fingerprint_a0d3687706284d38fdea315dc35d7c23e} 
+std\+::size\+\_\+t {\bfseries hash\+Value}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents one generated fingerprint from an anchor-\/target peak pair. 
+
+A \doxylink{struct_fingerprint}{Fingerprint} stores the anchor peak location, target peak location, the time difference between them, and the hash value computed from that relationship. 
+
+\label{doc-constructors}
+\Hypertarget{struct_fingerprint_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_fingerprint_a9082ad16937f4537caff52efddc1b34f}\index{Fingerprint@{Fingerprint}!Fingerprint@{Fingerprint}}
+\index{Fingerprint@{Fingerprint}!Fingerprint@{Fingerprint}}
+\doxysubsubsection{\texorpdfstring{Fingerprint()}{Fingerprint()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{struct_fingerprint_a9082ad16937f4537caff52efddc1b34f} 
+Fingerprint\+::\+Fingerprint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a default \doxylink{struct_fingerprint}{Fingerprint}. 
+
+Initializes all values to zero \Hypertarget{struct_fingerprint_add5682271b14a76b09bdae8246556ff3}\index{Fingerprint@{Fingerprint}!Fingerprint@{Fingerprint}}
+\index{Fingerprint@{Fingerprint}!Fingerprint@{Fingerprint}}
+\doxysubsubsection{\texorpdfstring{Fingerprint()}{Fingerprint()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{struct_fingerprint_add5682271b14a76b09bdae8246556ff3} 
+Fingerprint\+::\+Fingerprint (\begin{DoxyParamCaption}\item[{int}]{anchor\+Time}{, }\item[{int}]{anchor\+Frequency}{, }\item[{int}]{target\+Time}{, }\item[{int}]{target\+Frequency}{, }\item[{int}]{delta\+Time}{, }\item[{std\+::size\+\_\+t}]{hash\+Value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a \doxylink{struct_fingerprint}{Fingerprint} with explicit values. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em anchor\+Time} & Time-\/frame index of the anchor peak \\
+\hline
+{\em anchor\+Frequency} & Frequency-\/bin index of the anchor peak \\
+\hline
+{\em target\+Time} & Time-\/frame index of the target peak \\
+\hline
+{\em target\+Frequency} & Frequency-\/bin index of the target peak \\
+\hline
+{\em delta\+Time} & Time difference between target and anchor peaks \\
+\hline
+{\em hash\+Value} & Final hash value for this fingerprint \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_finger_print_8h}{Finger\+Print.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,25 @@
+var class_song_identifier_frame =
+[
+    [ "SongIdentifierFrame", "class_song_identifier_frame.html#ae872d79ab5126ed80ea0f03dc6c1cd14", null ],
+    [ "AppendLog", "class_song_identifier_frame.html#a4abb7594522374d01d58da9bfad99fcf", null ],
+    [ "ApplySelectedMicrophone", "class_song_identifier_frame.html#a038f9034d8d1c8b0c6a4a17b454439b5", null ],
+    [ "BuildAppUi", "class_song_identifier_frame.html#acdea2d95557066c092f0be1a4c6aba6d", null ],
+    [ "ClearLastMatch", "class_song_identifier_frame.html#ac3c49ec613ff38b2f64b6b9f13f8889e", null ],
+    [ "InitializeAppUi", "class_song_identifier_frame.html#a6fc06903b1b4229fc12adaf8438b0169", null ],
+    [ "OnApplyMicrophone", "class_song_identifier_frame.html#a8bf39fa7232754e5fbd561f9fe329143", null ],
+    [ "OnCloseWindow", "class_song_identifier_frame.html#ab5d421d28977195d364304a2e661c274", null ],
+    [ "OnEnterApp", "class_song_identifier_frame.html#a45f235e620e24e29ccd8b7518337c170", null ],
+    [ "OnRecordingTimer", "class_song_identifier_frame.html#a6a5db153859efbd64e44c08d633b49a0", null ],
+    [ "OnRefreshMicrophones", "class_song_identifier_frame.html#afcba7709e78e54587582964a2b064f79", null ],
+    [ "OnStartRecording", "class_song_identifier_frame.html#a19ff23444dd976a371063107cf429e40", null ],
+    [ "OnStopAndAddSong", "class_song_identifier_frame.html#a04fcbaadb3f181e88b1a81fbbbf41aed", null ],
+    [ "OnStopAndIdentify", "class_song_identifier_frame.html#a7c2c2ab591b871415470c21d1a9991f7", null ],
+    [ "OnStopRecordingOnly", "class_song_identifier_frame.html#ac508dd99083c4d2cba175e2bf3aedbab", null ],
+    [ "RefreshMicrophones", "class_song_identifier_frame.html#a0aaef0690be42c2fc9ea636b1bdd61e4", null ],
+    [ "ResetElapsedRecordingTime", "class_song_identifier_frame.html#ace8faf1654ab7b56746643d0091bb868", null ],
+    [ "SetLastMatch", "class_song_identifier_frame.html#aa9ea87e5557ce35623cef1d60eebaf3f", null ],
+    [ "StartRecordingClock", "class_song_identifier_frame.html#ab77f9599861afe380ff6495bf9d5dc54", null ],
+    [ "StopRecordingClock", "class_song_identifier_frame.html#aa3479d250429bda5b9c54eafd981f8dd", null ],
+    [ "UpdateElapsedRecordingTime", "class_song_identifier_frame.html#a86f5935271b33998cb6d3e319f6dca62", null ],
+    [ "UpdateRecordingControls", "class_song_identifier_frame.html#a8700c6e4ab2d9322dd35d0dc32a41a15", null ]
+];

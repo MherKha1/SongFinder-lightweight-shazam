@@ -1,0 +1,456 @@
+\doxysection{Song\+Identifier\+Frame Class Reference}
+\hypertarget{class_song_identifier_frame}{}\label{class_song_identifier_frame}\index{SongIdentifierFrame@{SongIdentifierFrame}}
+
+
+Hosts the application\textquotesingle{}s launch screen and main song-\/identification interface.  
+
+
+Inheritance diagram for Song\+Identifier\+Frame\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_song_identifier_frame}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_song_identifier_frame_ae872d79ab5126ed80ea0f03dc6c1cd14}{Song\+Identifier\+Frame}} ()
+\begin{DoxyCompactList}\small\item\em Constructs the main application frame and connects all UI event handlers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_song_identifier_frame_acdea2d95557066c092f0be1a4c6aba6d}{Build\+App\+Ui}} (wx\+Panel \texorpdfstring{$\ast$}{*}panel)
+\begin{DoxyCompactList}\small\item\em Builds the main application interface inside the provided panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a6fc06903b1b4229fc12adaf8438b0169}{Initialize\+App\+Ui}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the application UI after the user leaves the launch screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a4abb7594522374d01d58da9bfad99fcf}{Append\+Log}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Appends a message to the on-\/screen output log. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a8700c6e4ab2d9322dd35d0dc32a41a15}{Update\+Recording\+Controls}} (bool is\+Recording)
+\begin{DoxyCompactList}\small\item\em Enables and disables recording-\/related controls based on recording state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_ace8faf1654ab7b56746643d0091bb868}{Reset\+Elapsed\+Recording\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Resets the elapsed recording time display to zero. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_ab77f9599861afe380ff6495bf9d5dc54}{Start\+Recording\+Clock}} ()
+\begin{DoxyCompactList}\small\item\em Starts the timer used to update the elapsed recording time display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_aa3479d250429bda5b9c54eafd981f8dd}{Stop\+Recording\+Clock}} ()
+\begin{DoxyCompactList}\small\item\em Stops the recording timer and clears the elapsed time display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a86f5935271b33998cb6d3e319f6dca62}{Update\+Elapsed\+Recording\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Recomputes and displays the elapsed recording time. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_ac3c49ec613ff38b2f64b6b9f13f8889e}{Clear\+Last\+Match}} ()
+\begin{DoxyCompactList}\small\item\em Clears the last-\/match display for the current GUI session. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_aa9ea87e5557ce35623cef1d60eebaf3f}{Set\+Last\+Match}} (const \mbox{\hyperlink{class_song}{Song}} \&song)
+\begin{DoxyCompactList}\small\item\em Updates the session panel with the most recently identified song. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_song_identifier_frame_a038f9034d8d1c8b0c6a4a17b454439b5}{Apply\+Selected\+Microphone}} ()
+\begin{DoxyCompactList}\small\item\em Applies the microphone currently selected in the choice control. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a0aaef0690be42c2fc9ea636b1bdd61e4}{Refresh\+Microphones}} ()
+\begin{DoxyCompactList}\small\item\em Refreshes the list of available microphones shown in the GUI. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a45f235e620e24e29ccd8b7518337c170}{On\+Enter\+App}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Switches from the launch screen to the main application interface. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_afcba7709e78e54587582964a2b064f79}{On\+Refresh\+Microphones}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Handles requests to refresh the microphone list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a8bf39fa7232754e5fbd561f9fe329143}{On\+Apply\+Microphone}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Handles requests to apply the currently selected microphone. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a19ff23444dd976a371063107cf429e40}{On\+Start\+Recording}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Starts microphone recording from the GUI. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_ac508dd99083c4d2cba175e2bf3aedbab}{On\+Stop\+Recording\+Only}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Stops recording without performing identification or song insertion. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a7c2c2ab591b871415470c21d1a9991f7}{On\+Stop\+And\+Identify}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Stops recording and attempts to identify the captured audio. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a04fcbaadb3f181e88b1a81fbbbf41aed}{On\+Stop\+And\+Add\+Song}} (wx\+Command\+Event \&)
+\begin{DoxyCompactList}\small\item\em Stops recording and attempts to add the captured audio as a new song. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_a6a5db153859efbd64e44c08d633b49a0}{On\+Recording\+Timer}} (wx\+Timer\+Event \&)
+\begin{DoxyCompactList}\small\item\em Handles timer ticks used to refresh the elapsed recording display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_song_identifier_frame_ab5d421d28977195d364304a2e661c274}{On\+Close\+Window}} (wx\+Close\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Shuts down the application controller when the frame is closing. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_song_identifier_frame_a0e59a68d85b59001403c53453029a6af}\label{class_song_identifier_frame_a0e59a68d85b59001403c53453029a6af} 
+\mbox{\hyperlink{class_app}{App}} {\bfseries app\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a55b477fa72e2f1d8e0b53f0150838ef0}\label{class_song_identifier_frame_a55b477fa72e2f1d8e0b53f0150838ef0} 
+wx\+Timer {\bfseries recording\+Timer\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a252e45268e05b101cc31b4afbca1645e}\label{class_song_identifier_frame_a252e45268e05b101cc31b4afbca1645e} 
+std\+::chrono\+::steady\+\_\+clock\+::time\+\_\+point {\bfseries recording\+Start\+Time\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_af922f20f3de0b3bc45567e10f68390a2}\label{class_song_identifier_frame_af922f20f3de0b3bc45567e10f68390a2} 
+std\+::vector$<$ \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Recorder\+::\+Microphone\+Device}} $>$ {\bfseries microphones\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_ac569ee021a0981a549eb885a67c04bc5}\label{class_song_identifier_frame_ac569ee021a0981a549eb885a67c04bc5} 
+Launch\+Panel \texorpdfstring{$\ast$}{*} {\bfseries launch\+Panel\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a0e9ed8ee0f456afd699031a577787061}\label{class_song_identifier_frame_a0e9ed8ee0f456afd699031a577787061} 
+App\+Background\+Panel \texorpdfstring{$\ast$}{*} {\bfseries app\+Panel\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_ac3543e46d84c26c269fdfc336341d43b}\label{class_song_identifier_frame_ac3543e46d84c26c269fdfc336341d43b} 
+wx\+Choice \texorpdfstring{$\ast$}{*} {\bfseries mic\+Choice\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a8d1ed87f2c88f4ed124701c648b5b46d}\label{class_song_identifier_frame_a8d1ed87f2c88f4ed124701c648b5b46d} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries title\+Input\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_aeebe76d68329d642dd6633bbd3af3802}\label{class_song_identifier_frame_aeebe76d68329d642dd6633bbd3af3802} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries artist\+Input\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_ab65f7dac24d4e1cd3709267f6f39ce8b}\label{class_song_identifier_frame_ab65f7dac24d4e1cd3709267f6f39ce8b} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries output\+Log\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_acf909c0ebc8918f9eec11e54f20b96d6}\label{class_song_identifier_frame_acf909c0ebc8918f9eec11e54f20b96d6} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries elapsed\+Value\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a0ed0da8784e15e8dc1924e07c7e6d9da}\label{class_song_identifier_frame_a0ed0da8784e15e8dc1924e07c7e6d9da} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries last\+Match\+Title\+Value\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_ab75fd83232c8327ba55c6efdbdb33462}\label{class_song_identifier_frame_ab75fd83232c8327ba55c6efdbdb33462} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries last\+Match\+Artist\+Value\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a868860fdb141708b696022fe569cd09d}\label{class_song_identifier_frame_a868860fdb141708b696022fe569cd09d} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries last\+Match\+Id\+Value\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_aae699c3ab9da7f7707baedd20c9893a0}\label{class_song_identifier_frame_aae699c3ab9da7f7707baedd20c9893a0} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries start\+Button\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_aa32b3346ada45f1659b160e27830e32a}\label{class_song_identifier_frame_aa32b3346ada45f1659b160e27830e32a} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries stop\+Button\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a8fc85190ecfc1e25cd4af071ff0315ff}\label{class_song_identifier_frame_a8fc85190ecfc1e25cd4af071ff0315ff} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries identify\+Button\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_ac4f837eb1f8af4c0cb4a3e256b1decc3}\label{class_song_identifier_frame_ac4f837eb1f8af4c0cb4a3e256b1decc3} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries add\+Song\+Button\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_a7a707dc25a06e7c6a3735fac847084eb}\label{class_song_identifier_frame_a7a707dc25a06e7c6a3735fac847084eb} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries refresh\+Mic\+Button\+\_\+}
+\item 
+\Hypertarget{class_song_identifier_frame_aed046eb46a652f8902281731688b394e}\label{class_song_identifier_frame_aed046eb46a652f8902281731688b394e} 
+\mbox{\hyperlink{class_app_button}{App\+Button}} \texorpdfstring{$\ast$}{*} {\bfseries apply\+Mic\+Button\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Hosts the application\textquotesingle{}s launch screen and main song-\/identification interface. 
+
+Owns the high-\/level GUI flow for the appliccation. It manages the transition between the launch screen and main interface, displays session information, and relays user commands to the core \doxylink{class_app}{App} controller. 
+
+\label{doc-constructors}
+\Hypertarget{class_song_identifier_frame_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_song_identifier_frame_ae872d79ab5126ed80ea0f03dc6c1cd14}\index{SongIdentifierFrame@{SongIdentifierFrame}!SongIdentifierFrame@{SongIdentifierFrame}}
+\index{SongIdentifierFrame@{SongIdentifierFrame}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{SongIdentifierFrame()}{SongIdentifierFrame()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ae872d79ab5126ed80ea0f03dc6c1cd14} 
+Song\+Identifier\+Frame\+::\+Song\+Identifier\+Frame (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs the main application frame and connects all UI event handlers. 
+
+The construcctor creates the launch screen and panels, builds the main interface, binds button and timer events, and overall prepares the frame for display to the user. 
+
+\label{doc-func-members}
+\Hypertarget{class_song_identifier_frame_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_song_identifier_frame_a4abb7594522374d01d58da9bfad99fcf}\index{SongIdentifierFrame@{SongIdentifierFrame}!AppendLog@{AppendLog}}
+\index{AppendLog@{AppendLog}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{AppendLog()}{AppendLog()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a4abb7594522374d01d58da9bfad99fcf} 
+void Song\+Identifier\+Frame\+::\+Append\+Log (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Appends a message to the on-\/screen output log. 
+
+Convert incoming messages to a wx\+String and write it as a new line in the read-\/only output log.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & Message text to append to the log \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a038f9034d8d1c8b0c6a4a17b454439b5}\index{SongIdentifierFrame@{SongIdentifierFrame}!ApplySelectedMicrophone@{ApplySelectedMicrophone}}
+\index{ApplySelectedMicrophone@{ApplySelectedMicrophone}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{ApplySelectedMicrophone()}{ApplySelectedMicrophone()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a038f9034d8d1c8b0c6a4a17b454439b5} 
+bool Song\+Identifier\+Frame\+::\+Apply\+Selected\+Microphone (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Applies the microphone currently selected in the choice control. 
+
+The selected microphone in the UI is mapped back to the device index and passed to the app controller.
+
+\begin{DoxyReturn}{Returns}
+True if a valid microphone was selected and applied; false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_song_identifier_frame_acdea2d95557066c092f0be1a4c6aba6d}\index{SongIdentifierFrame@{SongIdentifierFrame}!BuildAppUi@{BuildAppUi}}
+\index{BuildAppUi@{BuildAppUi}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{BuildAppUi()}{BuildAppUi()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_acdea2d95557066c092f0be1a4c6aba6d} 
+void Song\+Identifier\+Frame\+::\+Build\+App\+Ui (\begin{DoxyParamCaption}\item[{wx\+Panel \texorpdfstring{$\ast$}{*}}]{panel}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Builds the main application interface inside the provided panel. 
+
+This method creates the microphone controls, song information fields, recording controls, outputlog, and session summary pannel. Then arranges them using sizers so the layout changes with the window size.
+
+
+\begin{DoxyParams}{Parameters}
+{\em panel} & Panel that will own the main application controls \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_ac3c49ec613ff38b2f64b6b9f13f8889e}\index{SongIdentifierFrame@{SongIdentifierFrame}!ClearLastMatch@{ClearLastMatch}}
+\index{ClearLastMatch@{ClearLastMatch}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{ClearLastMatch()}{ClearLastMatch()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ac3c49ec613ff38b2f64b6b9f13f8889e} 
+void Song\+Identifier\+Frame\+::\+Clear\+Last\+Match (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Clears the last-\/match display for the current GUI session. 
+
+This resets the session panel to indicate that no song has yet been identified during the current session on the application \Hypertarget{class_song_identifier_frame_a6fc06903b1b4229fc12adaf8438b0169}\index{SongIdentifierFrame@{SongIdentifierFrame}!InitializeAppUi@{InitializeAppUi}}
+\index{InitializeAppUi@{InitializeAppUi}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{InitializeAppUi()}{InitializeAppUi()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a6fc06903b1b4229fc12adaf8438b0169} 
+void Song\+Identifier\+Frame\+::\+Initialize\+App\+Ui (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Initializes the application UI after the user leaves the launch screen. 
+
+This method refreshes the microphone list, attempts to initialize the underlying app controller, and reports outcome into the log \Hypertarget{class_song_identifier_frame_a8bf39fa7232754e5fbd561f9fe329143}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnApplyMicrophone@{OnApplyMicrophone}}
+\index{OnApplyMicrophone@{OnApplyMicrophone}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnApplyMicrophone()}{OnApplyMicrophone()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a8bf39fa7232754e5fbd561f9fe329143} 
+void Song\+Identifier\+Frame\+::\+On\+Apply\+Microphone (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Handles requests to apply the currently selected microphone. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the apply-\/microphone button. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_ab5d421d28977195d364304a2e661c274}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnCloseWindow@{OnCloseWindow}}
+\index{OnCloseWindow@{OnCloseWindow}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnCloseWindow()}{OnCloseWindow()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ab5d421d28977195d364304a2e661c274} 
+void Song\+Identifier\+Frame\+::\+On\+Close\+Window (\begin{DoxyParamCaption}\item[{wx\+Close\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Shuts down the application controller when the frame is closing. 
+
+The recording timer is stopped, the \doxylink{class_app}{App} controller is shut down, and the close event is allowed to continue.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Window-\/close event emitted by wx\+Widgets. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a45f235e620e24e29ccd8b7518337c170}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnEnterApp@{OnEnterApp}}
+\index{OnEnterApp@{OnEnterApp}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnEnterApp()}{OnEnterApp()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a45f235e620e24e29ccd8b7518337c170} 
+void Song\+Identifier\+Frame\+::\+On\+Enter\+App (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Switches from the launch screen to the main application interface. 
+
+The launcch panel is hidden, the main application is shown, and the actual appliccation UI is initialized before the frame is laid out again.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the launch button \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a6a5db153859efbd64e44c08d633b49a0}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnRecordingTimer@{OnRecordingTimer}}
+\index{OnRecordingTimer@{OnRecordingTimer}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnRecordingTimer()}{OnRecordingTimer()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a6a5db153859efbd64e44c08d633b49a0} 
+void Song\+Identifier\+Frame\+::\+On\+Recording\+Timer (\begin{DoxyParamCaption}\item[{wx\+Timer\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Handles timer ticks used to refresh the elapsed recording display. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Timer event emitted by the wx\+Widgets recording timer. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_afcba7709e78e54587582964a2b064f79}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnRefreshMicrophones@{OnRefreshMicrophones}}
+\index{OnRefreshMicrophones@{OnRefreshMicrophones}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnRefreshMicrophones()}{OnRefreshMicrophones()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_afcba7709e78e54587582964a2b064f79} 
+void Song\+Identifier\+Frame\+::\+On\+Refresh\+Microphones (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Handles requests to refresh the microphone list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the refresh button. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a19ff23444dd976a371063107cf429e40}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnStartRecording@{OnStartRecording}}
+\index{OnStartRecording@{OnStartRecording}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnStartRecording()}{OnStartRecording()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a19ff23444dd976a371063107cf429e40} 
+void Song\+Identifier\+Frame\+::\+On\+Start\+Recording (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Starts microphone recording from the GUI. 
+
+The selected microphone is applied, the \doxylink{class_app}{App} controller is asked to begin recording, and the session timer and states are updated on success.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the "{}\+Start Recording"{} button \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a04fcbaadb3f181e88b1a81fbbbf41aed}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnStopAndAddSong@{OnStopAndAddSong}}
+\index{OnStopAndAddSong@{OnStopAndAddSong}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnStopAndAddSong()}{OnStopAndAddSong()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a04fcbaadb3f181e88b1a81fbbbf41aed} 
+void Song\+Identifier\+Frame\+::\+On\+Stop\+And\+Add\+Song (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Stops recording and attempts to add the captured audio as a new song. 
+
+The title and artist the user entered are validated before the \doxylink{class_app}{App} controller is asked to fingerrprint and store the captured audio in the database.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the add-\/song button \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a7c2c2ab591b871415470c21d1a9991f7}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnStopAndIdentify@{OnStopAndIdentify}}
+\index{OnStopAndIdentify@{OnStopAndIdentify}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnStopAndIdentify()}{OnStopAndIdentify()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a7c2c2ab591b871415470c21d1a9991f7} 
+void Song\+Identifier\+Frame\+::\+On\+Stop\+And\+Identify (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Stops recording and attempts to identify the captured audio. 
+
+When successful, the session state panel gets updated with the match, and the result is written to the output log. On failure, the error is logged and the recording state is reset.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the identify button \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_ac508dd99083c4d2cba175e2bf3aedbab}\index{SongIdentifierFrame@{SongIdentifierFrame}!OnStopRecordingOnly@{OnStopRecordingOnly}}
+\index{OnStopRecordingOnly@{OnStopRecordingOnly}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{OnStopRecordingOnly()}{OnStopRecordingOnly()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ac508dd99083c4d2cba175e2bf3aedbab} 
+void Song\+Identifier\+Frame\+::\+On\+Stop\+Recording\+Only (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Stops recording without performing identification or song insertion. 
+
+The app controller is asked to stop recording, then the elapsed timer, log, and button states are updated to show the idle state.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Button click event generated by the "{}\+Stop Only"{} button \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_a0aaef0690be42c2fc9ea636b1bdd61e4}\index{SongIdentifierFrame@{SongIdentifierFrame}!RefreshMicrophones@{RefreshMicrophones}}
+\index{RefreshMicrophones@{RefreshMicrophones}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{RefreshMicrophones()}{RefreshMicrophones()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a0aaef0690be42c2fc9ea636b1bdd61e4} 
+void Song\+Identifier\+Frame\+::\+Refresh\+Microphones (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Refreshes the list of available microphones shown in the GUI. 
+
+The microphone choice control is refreshed from the \doxylink{class_app}{App} controller, the default device is selected when available, the selected microphone is immediately applied. \Hypertarget{class_song_identifier_frame_ace8faf1654ab7b56746643d0091bb868}\index{SongIdentifierFrame@{SongIdentifierFrame}!ResetElapsedRecordingTime@{ResetElapsedRecordingTime}}
+\index{ResetElapsedRecordingTime@{ResetElapsedRecordingTime}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{ResetElapsedRecordingTime()}{ResetElapsedRecordingTime()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ace8faf1654ab7b56746643d0091bb868} 
+void Song\+Identifier\+Frame\+::\+Reset\+Elapsed\+Recording\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Resets the elapsed recording time display to zero. 
+
+This is used when the application first opens and after a recording has ended so the session state reflects an idle state. \Hypertarget{class_song_identifier_frame_aa9ea87e5557ce35623cef1d60eebaf3f}\index{SongIdentifierFrame@{SongIdentifierFrame}!SetLastMatch@{SetLastMatch}}
+\index{SetLastMatch@{SetLastMatch}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{SetLastMatch()}{SetLastMatch()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_aa9ea87e5557ce35623cef1d60eebaf3f} 
+void Song\+Identifier\+Frame\+::\+Set\+Last\+Match (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_song}{Song}} \&}]{song}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Updates the session panel with the most recently identified song. 
+
+The displayed title, artist, and database song ID are replaced with the metadata of the successful match so the user can see the latest result without having to scroll through the log.
+
+
+\begin{DoxyParams}{Parameters}
+{\em song} & \doxylink{class_song}{Song} metadata for the latest successful identification \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_song_identifier_frame_ab77f9599861afe380ff6495bf9d5dc54}\index{SongIdentifierFrame@{SongIdentifierFrame}!StartRecordingClock@{StartRecordingClock}}
+\index{StartRecordingClock@{StartRecordingClock}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{StartRecordingClock()}{StartRecordingClock()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_ab77f9599861afe380ff6495bf9d5dc54} 
+void Song\+Identifier\+Frame\+::\+Start\+Recording\+Clock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Starts the timer used to update the elapsed recording time display. 
+
+The current time stamp is stored as the start time, the xw\+Widgets timer is started and the elapsed portion of the sesssion state is refreshed immediately. \Hypertarget{class_song_identifier_frame_aa3479d250429bda5b9c54eafd981f8dd}\index{SongIdentifierFrame@{SongIdentifierFrame}!StopRecordingClock@{StopRecordingClock}}
+\index{StopRecordingClock@{StopRecordingClock}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{StopRecordingClock()}{StopRecordingClock()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_aa3479d250429bda5b9c54eafd981f8dd} 
+void Song\+Identifier\+Frame\+::\+Stop\+Recording\+Clock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Stops the recording timer and clears the elapsed time display. 
+
+This is called whenever recording ends, regardless of whether the user stopped recording, identified a song, or added a song to the database. \Hypertarget{class_song_identifier_frame_a86f5935271b33998cb6d3e319f6dca62}\index{SongIdentifierFrame@{SongIdentifierFrame}!UpdateElapsedRecordingTime@{UpdateElapsedRecordingTime}}
+\index{UpdateElapsedRecordingTime@{UpdateElapsedRecordingTime}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{UpdateElapsedRecordingTime()}{UpdateElapsedRecordingTime()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a86f5935271b33998cb6d3e319f6dca62} 
+void Song\+Identifier\+Frame\+::\+Update\+Elapsed\+Recording\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Recomputes and displays the elapsed recording time. 
+
+The current time is compared against the stored recording start time and formatted as minutes and seconds for the session panel. \Hypertarget{class_song_identifier_frame_a8700c6e4ab2d9322dd35d0dc32a41a15}\index{SongIdentifierFrame@{SongIdentifierFrame}!UpdateRecordingControls@{UpdateRecordingControls}}
+\index{UpdateRecordingControls@{UpdateRecordingControls}!SongIdentifierFrame@{SongIdentifierFrame}}
+\doxysubsubsection{\texorpdfstring{UpdateRecordingControls()}{UpdateRecordingControls()}}
+{\footnotesize\ttfamily \label{class_song_identifier_frame_a8700c6e4ab2d9322dd35d0dc32a41a15} 
+void Song\+Identifier\+Frame\+::\+Update\+Recording\+Controls (\begin{DoxyParamCaption}\item[{bool}]{is\+Recording}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Enables and disables recording-\/related controls based on recording state. 
+
+When recording starts, controls that should not change mid recording are disabled. When recording stops, controls are enabled.
+
+
+\begin{DoxyParams}{Parameters}
+{\em is\+Recording} & True if recording is currently active; false otherwise \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{main_8cpp}{main.\+cpp}}\end{DoxyCompactItemize}

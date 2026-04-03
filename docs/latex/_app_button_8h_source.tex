@@ -1,0 +1,63 @@
+\doxysection{App\+Button.\+h}
+\hypertarget{_app_button_8h_source}{}\label{_app_button_8h_source}\index{include/AppButton.h@{include/AppButton.h}}
+\mbox{\hyperlink{_app_button_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <wx/colour.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <wx/control.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <wx/string.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_app_button_a1fe16da7f6a76236a02ad1023dc8f2fd}{AppButton}}\ :\ \textcolor{keyword}{public}\ wxControl\ \{}
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{class_app_button_a1fe16da7f6a76236a02ad1023dc8f2fd}{AppButton}}(wxWindow*\ parent,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wxWindowID\ \textcolor{keywordtype}{id},}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ wxString\&\ label,}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ wxColour\&\ baseColour\ =\ wxColour(92,\ 149,\ 209));}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00043\ \ \ \ \ wxString\ label\_;}
+\DoxyCodeLine{00044\ \ \ \ \ wxColour\ baseColour\_;}
+\DoxyCodeLine{00045\ \ \ \ \ wxColour\ hoverColour\_;}
+\DoxyCodeLine{00046\ \ \ \ \ wxColour\ pressedColour\_;}
+\DoxyCodeLine{00047\ \ \ \ \ wxColour\ borderColour\_;}
+\DoxyCodeLine{00048\ \ \ \ \ wxColour\ textColour\_;}
+\DoxyCodeLine{00049\ \ \ \ \ wxColour\ hoverTextColour\_;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ hovering\_;}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ pressed\_;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{bool}\ focused\_;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00062\ \ \ \ \ wxSize\ \mbox{\hyperlink{class_app_button_adf5245df56d410fd2f58b4b72094506c}{DoGetBestSize}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00072\ \ \ \ \ wxColour\ \mbox{\hyperlink{class_app_button_a851c5d0f3d2da332395112e8f3c7d471}{CurrentBackground}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00083\ \ \ \ \ wxColour\ \mbox{\hyperlink{class_app_button_a30333054ff19b0a30cd14e6778b000ab}{CurrentTextColour}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_aa6371a821f418a59d7fe937e58eba152}{UpdateBackground}}();}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_af40710ab4ad0f0a78e333c38aa13c740}{OnPaint}}(wxPaintEvent\&\ event);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_aabd9477b2c8bed1fae4ee3d1d2c4465d}{OnMouseEnter}}(wxMouseEvent\&\ event);}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a1a2915d91e4b93f8736336941911ecc0}{OnMouseLeave}}(wxMouseEvent\&\ event);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a85aa4fb1512045a8ec3899962d74d4ce}{OnLeftDown}}(wxMouseEvent\&\ event);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_ac8e537fe9ad619bed5afc937b9b1629f}{OnLeftUp}}(wxMouseEvent\&\ event);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a8c245c40e199cc73a465a0fafb37d433}{OnKeyDown}}(wxKeyEvent\&\ event);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a77740b147923064379396a306f918312}{OnKeyUp}}(wxKeyEvent\&\ event);}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a377e656ceac4855fa9fce13972bf428c}{OnFocus}}(wxFocusEvent\&\ event);}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_ae9e9acbfcf936259ca7cec00db9eb3a5}{OnKillFocus}}(wxFocusEvent\&\ event);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_button_a9727a05ab8ef601440551e8066c37fee}{OnMouseCaptureLost}}(wxMouseCaptureLostEvent\&\ event);}
+\DoxyCodeLine{00165\ \};}
+
+\end{DoxyCode}

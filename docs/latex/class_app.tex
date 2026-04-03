@@ -1,0 +1,477 @@
+\doxysection{App Class Reference}
+\hypertarget{class_app}{}\label{class_app}\index{App@{App}}
+
+
+Coordinates microphone capture, fingerprinting, and database lookups.  
+
+
+
+
+{\ttfamily \#include $<$App.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_app_a16f42b8b47face6aca7a9ecb08423d84}{App}} (const std\+::string \&database\+Path="{}songs.\+db"{})
+\begin{DoxyCompactList}\small\item\em \doxylink{class_app}{App} constructor. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a40bb51e09331fcb0c88d5dc5451729e7}{initialize}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the microphone and database connection. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_a94b235080dc3fc65d8e926a3fd97bea2}{shutdown}} ()
+\begin{DoxyCompactList}\small\item\em Shuts down the app. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a4efc553081878314eb570920d76c7f78}{start\+Recording}} ()
+\begin{DoxyCompactList}\small\item\em Starts microphone recording. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a2754170a4242b491fd0567dd5aca3d6a}{stop\+Recording}} ()
+\begin{DoxyCompactList}\small\item\em Stops microphone recording. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a2506a46899cf1f76383a64774786e2c3}{stop\+Recording\+And\+Identify}} (\mbox{\hyperlink{class_song}{Song}} \&matched\+Song)
+\begin{DoxyCompactList}\small\item\em Stops recording and searches for a matching son. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a125671916d5ec256cc724033331c4ceb}{identify\+Song\+From\+Samples}} (const std\+::vector$<$ double $>$ \&audio\+Samples, \mbox{\hyperlink{class_song}{Song}} \&matched\+Song)
+\begin{DoxyCompactList}\small\item\em Fingerprints the provided samples and searches the database. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_abd500ac60636dbf330d3d81332650839}{add\+Song\+To\+Database}} (const std\+::string \&title, const std\+::string \&artist, const std\+::vector$<$ double $>$ \&audio\+Samples)
+\begin{DoxyCompactList}\small\item\em Adds a song and its generated fingerprints to the database. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_ac63d3db160aa9e827b7bb48abed111e3}{stop\+Recording\+And\+Add\+Song}} (const std\+::string \&title, const std\+::string \&artist)
+\begin{DoxyCompactList}\small\item\em Stops recording and stores the captured audio as a song fingerprint. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_aff3e6b7990b54bb6d68ad745488c16eb}{is\+Initialized}} () const
+\begin{DoxyCompactList}\small\item\em Returns whether \doxylink{class_app_a40bb51e09331fcb0c88d5dc5451729e7}{initialize()} has completed successfully. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a41317649d1b23680dcd0e29b9426a77f}{is\+Recording}} () const
+\begin{DoxyCompactList}\small\item\em Returns whether microphone capture is currently active. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Recorder\+::\+Microphone\+Device}} $>$ \mbox{\hyperlink{class_app_a147f35832a2dce35899c026dd0f4cb84}{list\+Available\+Microphones}} ()
+\begin{DoxyCompactList}\small\item\em Returns a list of selectable microphones. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_app_a00e62d62ae464bda611416fd0bab716c}{select\+Microphone}} (int device\+Index)
+\begin{DoxyCompactList}\small\item\em Selects a microphone device by Port\+Audio index. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_app_aa60b4196a649fd586c32559143f9079e}{get\+Selected\+Microphone\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Returns the name of the currently selected microphone. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{class_app_a15a9d74ce7e4dbf6ea73b7cfefafa7f8}{get\+Last\+Error}} () const
+\begin{DoxyCompactList}\small\item\em Returns the most recent error text set by the app. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_app_a4c0839522284767a278ab5efaa86450f}{set\+Error}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Updates the app\textquotesingle{}s latest error string. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{class_app_aab70e33a6d2685091de4cdfb144a5003}{get\+Recorded\+Samples}} () const
+\begin{DoxyCompactList}\small\item\em Converts the current microphone buffer into double samples. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_app_a89504a9c027adbb0f2e2a0c54fe49c93}\label{class_app_a89504a9c027adbb0f2e2a0c54fe49c93} 
+std\+::string {\bfseries database\+Path\+\_\+}
+\item 
+\Hypertarget{class_app_a87900ba351b9b4541e19d540b264078c}\label{class_app_a87900ba351b9b4541e19d540b264078c} 
+\mbox{\hyperlink{class_database_handler}{Database\+Handler}} {\bfseries database\+Handler\+\_\+}
+\item 
+\Hypertarget{class_app_a020d9d0d9d4feb0dad823502ce6de392}\label{class_app_a020d9d0d9d4feb0dad823502ce6de392} 
+\mbox{\hyperlink{class_finger_printer}{Finger\+Printer}} {\bfseries finger\+Printer\+\_\+}
+\item 
+\Hypertarget{class_app_adb760889e7023b5853c92868bb427bf0}\label{class_app_adb760889e7023b5853c92868bb427bf0} 
+\mbox{\hyperlink{class_microphone_recorder}{Microphone\+Recorder}} {\bfseries microphone\+Recorder\+\_\+}
+\item 
+\Hypertarget{class_app_a88423f386dfce003af63b2c4ab164a13}\label{class_app_a88423f386dfce003af63b2c4ab164a13} 
+bool {\bfseries initialized\+\_\+}
+\item 
+\Hypertarget{class_app_a8fb850465918d7947bc7167d42cef592}\label{class_app_a8fb850465918d7947bc7167d42cef592} 
+bool {\bfseries recording\+In\+Progress\+\_\+}
+\item 
+\Hypertarget{class_app_ab80d1f0f21624ee87b080573e7df431b}\label{class_app_ab80d1f0f21624ee87b080573e7df431b} 
+std\+::string {\bfseries last\+Error\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Coordinates microphone capture, fingerprinting, and database lookups. 
+
+\doxylink{class_app}{App} acts as the controller between a UI layer and the project services. It owns the recorder, fingerprinter, and database handler objects and exposes operations the UI can trigger.
+
+
+\begin{DoxyParams}{Parameters}
+{\em database\+Path} & string containing the path to the database. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-constructors}
+\Hypertarget{class_app_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_app_a16f42b8b47face6aca7a9ecb08423d84}\index{App@{App}!App@{App}}
+\index{App@{App}!App@{App}}
+\doxysubsubsection{\texorpdfstring{App()}{App()}}
+{\footnotesize\ttfamily \label{class_app_a16f42b8b47face6aca7a9ecb08423d84} 
+App\+::\+App (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{database\+Path}{ = {\ttfamily "{}songs.db"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+\doxylink{class_app}{App} constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em database\+Path} & Path to the database file to use \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_app_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_app_abd500ac60636dbf330d3d81332650839}\index{App@{App}!addSongToDatabase@{addSongToDatabase}}
+\index{addSongToDatabase@{addSongToDatabase}!App@{App}}
+\doxysubsubsection{\texorpdfstring{addSongToDatabase()}{addSongToDatabase()}}
+{\footnotesize\ttfamily \label{class_app_abd500ac60636dbf330d3d81332650839} 
+bool App\+::add\+Song\+To\+Database (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{title}{, }\item[{const std\+::string \&}]{artist}{, }\item[{const std\+::vector$<$ double $>$ \&}]{audio\+Samples}{}\end{DoxyParamCaption})}
+
+
+
+Adds a song and its generated fingerprints to the database. 
+
+Adds a song to the database.
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & \doxylink{class_song}{Song} title \\
+\hline
+{\em artist} & \doxylink{class_song}{Song} artist \\
+\hline
+{\em audio\+Samples} & Audio samples used to create fingerprints \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the song and fingerprints were stored successfully 
+
+false otherwise
+\end{DoxyReturn}
+After ensuring that all components are intialized and that we have title, artist, and actual samples from the song we will use the database handler to add the song to the database
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & Title of the song to add \\
+\hline
+{\em artist} & Title of the artist to add \\
+\hline
+{\em audio\+Samples} & Audio samples from the song we want to add \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_a15a9d74ce7e4dbf6ea73b7cfefafa7f8}\index{App@{App}!getLastError@{getLastError}}
+\index{getLastError@{getLastError}!App@{App}}
+\doxysubsubsection{\texorpdfstring{getLastError()}{getLastError()}}
+{\footnotesize\ttfamily \label{class_app_a15a9d74ce7e4dbf6ea73b7cfefafa7f8} 
+const std\+::string \& App\+::get\+Last\+Error (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the most recent error text set by the app. 
+
+returns the last error produced by the class
+
+\begin{DoxyReturn}{Returns}
+Reference to the latest error message
+
+constant string value containing the last produced error message 
+\end{DoxyReturn}
+\Hypertarget{class_app_aab70e33a6d2685091de4cdfb144a5003}\index{App@{App}!getRecordedSamples@{getRecordedSamples}}
+\index{getRecordedSamples@{getRecordedSamples}!App@{App}}
+\doxysubsubsection{\texorpdfstring{getRecordedSamples()}{getRecordedSamples()}}
+{\footnotesize\ttfamily \label{class_app_aab70e33a6d2685091de4cdfb144a5003} 
+std\+::vector$<$ double $>$ App\+::get\+Recorded\+Samples (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Converts the current microphone buffer into double samples. 
+
+Take microphone\textquotesingle{}s internal buffer and convert it to a vector$<$double$>$
+
+\begin{DoxyReturn}{Returns}
+Recorded samples converted to double precision
+
+returns the vector$<$double$>$ of samples 
+\end{DoxyReturn}
+\Hypertarget{class_app_aa60b4196a649fd586c32559143f9079e}\index{App@{App}!getSelectedMicrophoneName@{getSelectedMicrophoneName}}
+\index{getSelectedMicrophoneName@{getSelectedMicrophoneName}!App@{App}}
+\doxysubsubsection{\texorpdfstring{getSelectedMicrophoneName()}{getSelectedMicrophoneName()}}
+{\footnotesize\ttfamily \label{class_app_aa60b4196a649fd586c32559143f9079e} 
+const char \texorpdfstring{$\ast$}{*} App\+::get\+Selected\+Microphone\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the name of the currently selected microphone. 
+
+\begin{DoxyReturn}{Returns}
+selected microphone name 
+\end{DoxyReturn}
+\Hypertarget{class_app_a125671916d5ec256cc724033331c4ceb}\index{App@{App}!identifySongFromSamples@{identifySongFromSamples}}
+\index{identifySongFromSamples@{identifySongFromSamples}!App@{App}}
+\doxysubsubsection{\texorpdfstring{identifySongFromSamples()}{identifySongFromSamples()}}
+{\footnotesize\ttfamily \label{class_app_a125671916d5ec256cc724033331c4ceb} 
+bool App\+::identify\+Song\+From\+Samples (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{audio\+Samples}{, }\item[{\mbox{\hyperlink{class_song}{Song}} \&}]{matched\+Song}{}\end{DoxyParamCaption})}
+
+
+
+Fingerprints the provided samples and searches the database. 
+
+Will identify songs from a given sample of a song.
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & Audio samples \\
+\hline
+{\em matched\+Song} & Filled with the best match when one is found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if a song match was found 
+
+false otherwise
+\end{DoxyReturn}
+First we will ensure everything has been intialized and there is actualy audio samples to test. We will then fingerprint the song using the fingerprinter object After that we will use the databasehandler to run a check on the database for the current song samples Finally, we will ensure that no corrupt data was found and will have the matched\+Song address
+
+
+\begin{DoxyParams}{Parameters}
+{\em audio\+Samples} & The audio samples we are checking \\
+\hline
+{\em matched\+Song} & The matched song if one is found \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_a40bb51e09331fcb0c88d5dc5451729e7}\index{App@{App}!initialize@{initialize}}
+\index{initialize@{initialize}!App@{App}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily \label{class_app_a40bb51e09331fcb0c88d5dc5451729e7} 
+bool App\+::initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the microphone and database connection. 
+
+Initializes all componenets needed to run the app, records errors that occur.
+
+\begin{DoxyReturn}{Returns}
+true if intialization was successful 
+
+false if any required subsystem fails to initialize
+\end{DoxyReturn}
+Will attempt to intialize the database handler and microphone recorder repsectively. If one or both fail to be initialized an error message will be recorded
+
+\begin{DoxyReturn}{Returns}
+true if all aspects have been initialized 
+
+false if not all aspects have been initialized 
+\end{DoxyReturn}
+\Hypertarget{class_app_aff3e6b7990b54bb6d68ad745488c16eb}\index{App@{App}!isInitialized@{isInitialized}}
+\index{isInitialized@{isInitialized}!App@{App}}
+\doxysubsubsection{\texorpdfstring{isInitialized()}{isInitialized()}}
+{\footnotesize\ttfamily \label{class_app_aff3e6b7990b54bb6d68ad745488c16eb} 
+bool App\+::is\+Initialized (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns whether \doxylink{class_app_a40bb51e09331fcb0c88d5dc5451729e7}{initialize()} has completed successfully. 
+
+Returns true/false depending on the initialized state of the app class.
+
+\begin{DoxyReturn}{Returns}
+true if the app is ready for use 
+
+false otherwise
+
+True if components have been intialized 
+
+False if components have not been initialized 
+\end{DoxyReturn}
+\Hypertarget{class_app_a41317649d1b23680dcd0e29b9426a77f}\index{App@{App}!isRecording@{isRecording}}
+\index{isRecording@{isRecording}!App@{App}}
+\doxysubsubsection{\texorpdfstring{isRecording()}{isRecording()}}
+{\footnotesize\ttfamily \label{class_app_a41317649d1b23680dcd0e29b9426a77f} 
+bool App\+::is\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns whether microphone capture is currently active. 
+
+Returns true or false depending on if the microphone recorder is recording or not.
+
+\begin{DoxyReturn}{Returns}
+true if the app is currently recording 
+
+false otherwise
+
+True if the microphone recorder is recordinng 
+
+False if the microphone recorder is not recording 
+\end{DoxyReturn}
+\Hypertarget{class_app_a147f35832a2dce35899c026dd0f4cb84}\index{App@{App}!listAvailableMicrophones@{listAvailableMicrophones}}
+\index{listAvailableMicrophones@{listAvailableMicrophones}!App@{App}}
+\doxysubsubsection{\texorpdfstring{listAvailableMicrophones()}{listAvailableMicrophones()}}
+{\footnotesize\ttfamily \label{class_app_a147f35832a2dce35899c026dd0f4cb84} 
+std\+::vector$<$ \mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{Microphone\+Recorder\+::\+Microphone\+Device}} $>$ App\+::list\+Available\+Microphones (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Returns a list of selectable microphones. 
+
+\begin{DoxyReturn}{Returns}
+available microphone devices from Port\+Audio 
+\end{DoxyReturn}
+\Hypertarget{class_app_a00e62d62ae464bda611416fd0bab716c}\index{App@{App}!selectMicrophone@{selectMicrophone}}
+\index{selectMicrophone@{selectMicrophone}!App@{App}}
+\doxysubsubsection{\texorpdfstring{selectMicrophone()}{selectMicrophone()}}
+{\footnotesize\ttfamily \label{class_app_a00e62d62ae464bda611416fd0bab716c} 
+bool App\+::select\+Microphone (\begin{DoxyParamCaption}\item[{int}]{device\+Index}{}\end{DoxyParamCaption})}
+
+
+
+Selects a microphone device by Port\+Audio index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em device\+Index} & Port\+Audio device index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if selection succeeds 
+
+false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_app_a4c0839522284767a278ab5efaa86450f}\index{App@{App}!setError@{setError}}
+\index{setError@{setError}!App@{App}}
+\doxysubsubsection{\texorpdfstring{setError()}{setError()}}
+{\footnotesize\ttfamily \label{class_app_a4c0839522284767a278ab5efaa86450f} 
+void App\+::set\+Error (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Updates the app\textquotesingle{}s latest error string. 
+
+wil set the last error message
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & Error message to store\\
+\hline
+{\em message} & Error message to be set as the last error message \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_a94b235080dc3fc65d8e926a3fd97bea2}\index{App@{App}!shutdown@{shutdown}}
+\index{shutdown@{shutdown}!App@{App}}
+\doxysubsubsection{\texorpdfstring{shutdown()}{shutdown()}}
+{\footnotesize\ttfamily \label{class_app_a94b235080dc3fc65d8e926a3fd97bea2} 
+void App\+::shutdown (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Shuts down the app. 
+
+Will shutdown components of the app.
+
+Will first beging shutting down the microphone recorder, and will stop it if it is currently recording, then will shutdown the database handler as well and will finally set the intialized state to be false. \Hypertarget{class_app_a4efc553081878314eb570920d76c7f78}\index{App@{App}!startRecording@{startRecording}}
+\index{startRecording@{startRecording}!App@{App}}
+\doxysubsubsection{\texorpdfstring{startRecording()}{startRecording()}}
+{\footnotesize\ttfamily \label{class_app_a4efc553081878314eb570920d76c7f78} 
+bool App\+::start\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Starts microphone recording. 
+
+Begins the microphone recorder.
+
+This method is intended to be called by the UI when a user presses on the record button in the UI.
+
+\begin{DoxyReturn}{Returns}
+true if recording started successfully 
+
+false otherwise
+\end{DoxyReturn}
+Ensures that all comonents are intialized, then will check to see if the microphone is recording or not, if it isn\textquotesingle{}t recording yet, it will begin recording, and if an error is encountered, then it will record the error message.
+
+\begin{DoxyReturn}{Returns}
+true if recording has started 
+
+false if recording has not started 
+\end{DoxyReturn}
+\Hypertarget{class_app_a2754170a4242b491fd0567dd5aca3d6a}\index{App@{App}!stopRecording@{stopRecording}}
+\index{stopRecording@{stopRecording}!App@{App}}
+\doxysubsubsection{\texorpdfstring{stopRecording()}{stopRecording()}}
+{\footnotesize\ttfamily \label{class_app_a2754170a4242b491fd0567dd5aca3d6a} 
+bool App\+::stop\+Recording (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Stops microphone recording. 
+
+Stops recording.
+
+\begin{DoxyReturn}{Returns}
+true if recording was active and stopped successfully 
+
+false otherwise
+\end{DoxyReturn}
+Ensure everything has been intiaized, ensure that recording is actually running, if both conditions are true, it will return true and will stop the recorder from recording
+
+\begin{DoxyReturn}{Returns}
+true if audio has stopped recording 
+
+false if audio has not stopped recording 
+\end{DoxyReturn}
+\Hypertarget{class_app_ac63d3db160aa9e827b7bb48abed111e3}\index{App@{App}!stopRecordingAndAddSong@{stopRecordingAndAddSong}}
+\index{stopRecordingAndAddSong@{stopRecordingAndAddSong}!App@{App}}
+\doxysubsubsection{\texorpdfstring{stopRecordingAndAddSong()}{stopRecordingAndAddSong()}}
+{\footnotesize\ttfamily \label{class_app_ac63d3db160aa9e827b7bb48abed111e3} 
+bool App\+::stop\+Recording\+And\+Add\+Song (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{title}{, }\item[{const std\+::string \&}]{artist}{}\end{DoxyParamCaption})}
+
+
+
+Stops recording and stores the captured audio as a song fingerprint. 
+
+Method that will stop recording and add a song to the database.
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & \doxylink{class_song}{Song} title \\
+\hline
+{\em artist} & \doxylink{class_song}{Song} artist \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the song was added successfully 
+
+false otherwise
+\end{DoxyReturn}
+After ensuring that all components have been intialized, we will stop the recorrding and take the samples provided from the recording and add them to the database
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & Title of the song to add \\
+\hline
+{\em artist} & Title of the artist of the song to add \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_a2506a46899cf1f76383a64774786e2c3}\index{App@{App}!stopRecordingAndIdentify@{stopRecordingAndIdentify}}
+\index{stopRecordingAndIdentify@{stopRecordingAndIdentify}!App@{App}}
+\doxysubsubsection{\texorpdfstring{stopRecordingAndIdentify()}{stopRecordingAndIdentify()}}
+{\footnotesize\ttfamily \label{class_app_a2506a46899cf1f76383a64774786e2c3} 
+bool App\+::stop\+Recording\+And\+Identify (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_song}{Song}} \&}]{matched\+Song}{}\end{DoxyParamCaption})}
+
+
+
+Stops recording and searches for a matching son. 
+
+Will stop recording and search for the song.
+
+
+\begin{DoxyParams}{Parameters}
+{\em matched\+Song} & Filled with the best match when one is found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if a song match was found 
+
+false if capture, fingerprinting, or matching fails
+\end{DoxyReturn}
+First after ensuring that everything is initialized and the recording is actually on, it will then stop the recording and call the other method with the samples that were obtained from the song
+
+
+\begin{DoxyParams}{Parameters}
+{\em matched\+Song} & \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_app_8h}{App.\+h}}\item 
+src/\mbox{\hyperlink{_app_8cpp}{App.\+cpp}}\end{DoxyCompactItemize}

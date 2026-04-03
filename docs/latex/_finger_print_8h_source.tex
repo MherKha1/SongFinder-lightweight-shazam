@@ -1,0 +1,43 @@
+\doxysection{Finger\+Print.\+h}
+\hypertarget{_finger_print_8h_source}{}\label{_finger_print_8h_source}\index{include/FingerPrint.h@{include/FingerPrint.h}}
+\mbox{\hyperlink{_finger_print_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_fingerprint_a9082ad16937f4537caff52efddc1b34f}{Fingerprint}}\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ anchorTime;\ \textcolor{comment}{//Time-\/frame\ index\ of\ the\ anchor\ peak}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ anchorFrequency;\ \textcolor{comment}{//Frequency-\/bin\ index\ of\ the\ anchor\ peak}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ targetTime;\ \textcolor{comment}{//Time-\/frame\ index\ of\ the\ target\ peak}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ targetFrequency;\ \textcolor{comment}{//Frequency-\/bin\ index\ of\ the\ target\ peak}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ deltaTime;\ \textcolor{comment}{//Time\ difference\ between\ target\ and\ anchor\ peaks}}
+\DoxyCodeLine{00027\ \ \ \ \ std::size\_t\ hashValue;\ \textcolor{comment}{//Hash\ generated\ from\ the\ anchor-\/target\ relationship}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{struct_fingerprint_a9082ad16937f4537caff52efddc1b34f}{Fingerprint}}()}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ :\ anchorTime(0),}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ anchorFrequency(0),}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ targetTime(0),}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ targetFrequency(0),}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ deltaTime(0),}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ hashValue(0)\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{struct_fingerprint_add5682271b14a76b09bdae8246556ff3}{Fingerprint}}(\textcolor{keywordtype}{int}\ anchorTime,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ anchorFrequency,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ targetTime,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ targetFrequency,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ deltaTime,}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::size\_t\ hashValue)}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ :\ anchorTime(anchorTime),}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ anchorFrequency(anchorFrequency),}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ targetTime(targetTime),}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ targetFrequency(targetFrequency),}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ deltaTime(deltaTime),}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ hashValue(hashValue)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \};}
+
+\end{DoxyCode}

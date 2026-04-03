@@ -1,0 +1,46 @@
+\doxysection{Database\+Handler.\+h}
+\hypertarget{_database_handler_8h_source}{}\label{_database_handler_8h_source}\index{include/DatabaseHandler.h@{include/DatabaseHandler.h}}
+\mbox{\hyperlink{_database_handler_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <sqlite3.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_song_8h}{Song.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_finger_print_8h}{FingerPrint.h}}"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_database_handler_ac27357d3431faf4fd6810483a24a43fd}{DatabaseHandler}}\ \{}
+\DoxyCodeLine{00034\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_database_handler_ac27357d3431faf4fd6810483a24a43fd}{DatabaseHandler}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{class_database_handler_a54cc84549167c9d6a94ba686cf64a27f}{\string~DatabaseHandler}}();}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_database_handler_ade4284287ff77dd6a47dfe12aad16338}{connect}}(\textcolor{keyword}{const}\ std::string\&\ path);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_database_handler_a66a28dd8e7e5515fe370c43a4c065980}{disconnect}}();}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_database_handler_a9381fc26713aee5b3fa164bf6c08173c}{addSong}}(\textcolor{keyword}{const}\ std::string\&\ title,\ \textcolor{keyword}{const}\ std::string\&\ artist);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_database_handler_a3cc866ee0daa3442321d98f168754fa5}{addFingerprints}}(\textcolor{keyword}{const}\ std::vector<Fingerprint>\&\ fingerprints,\ \textcolor{keywordtype}{int}\ songID);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00096\ \ \ \ \ std::vector<int>\ \mbox{\hyperlink{class_database_handler_aa05974883ac53b9f53e3dfa5b589e551}{findMatches}}(\textcolor{keyword}{const}\ std::vector<Fingerprint>\&\ fingerprints);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{class_song}{Song}}\ \mbox{\hyperlink{class_database_handler_a889e6024c31849ec92dbe5b713bbb161}{getSongDetails}}(\textcolor{keywordtype}{int}\ songID);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_database_handler_a69021982fe7848e47efe623afde1e3aa}{isConnected}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ sqlite3*\ \mbox{\hyperlink{class_database_handler_a4931376faae49342bef63f82c1f7a0fd}{db}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00118\ \ \ \ \ std::string\ \mbox{\hyperlink{class_database_handler_ae17cb13e8041ce5b0969592e1832b9f1}{dbPath}};\ \ }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_database_handler_afeb0357f8ba0666f45109a278345b031}{connected}};\ \ \ \ \ \ }
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_database_handler_a4c36fd71f2824e9b3f4d40481985e20f}{initializeTables}}();}
+\DoxyCodeLine{00130\ \};}
+
+\end{DoxyCode}

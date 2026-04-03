@@ -1,0 +1,337 @@
+\doxysection{App\+Button Class Reference}
+\hypertarget{class_app_button}{}\label{class_app_button}\index{AppButton@{AppButton}}
+
+
+Custom button control used by the application UI.  
+
+
+
+
+{\ttfamily \#include $<$App\+Button.\+h$>$}
+
+Inheritance diagram for App\+Button\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_app_button}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_app_button_a1fe16da7f6a76236a02ad1023dc8f2fd}{App\+Button}} (wx\+Window \texorpdfstring{$\ast$}{*}parent, wx\+Window\+ID id, const wx\+String \&label, const wx\+Colour \&base\+Colour=wx\+Colour(92, 149, 209))
+\begin{DoxyCompactList}\small\item\em Constructs a custom button and binds its input handlers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+wx\+Size \mbox{\hyperlink{class_app_button_adf5245df56d410fd2f58b4b72094506c}{Do\+Get\+Best\+Size}} () const override
+\begin{DoxyCompactList}\small\item\em Calculates the preferred size of the button from its label dimensions. \end{DoxyCompactList}\item 
+wx\+Colour \mbox{\hyperlink{class_app_button_a851c5d0f3d2da332395112e8f3c7d471}{Current\+Background}} () const
+\begin{DoxyCompactList}\small\item\em Returns the background colour for the current interaction state. \end{DoxyCompactList}\item 
+wx\+Colour \mbox{\hyperlink{class_app_button_a30333054ff19b0a30cd14e6778b000ab}{Current\+Text\+Colour}} () const
+\begin{DoxyCompactList}\small\item\em Returns the text colour for the current interaction state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_aa6371a821f418a59d7fe937e58eba152}{Update\+Background}} ()
+\begin{DoxyCompactList}\small\item\em Refreshes the control after a state change affects its appearance. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_af40710ab4ad0f0a78e333c38aa13c740}{On\+Paint}} (wx\+Paint\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Paints the button border, fill, focus outline, and centered label. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_aabd9477b2c8bed1fae4ee3d1d2c4465d}{On\+Mouse\+Enter}} (wx\+Mouse\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Marks the button as hovered when the cursor enters the control. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a1a2915d91e4b93f8736336941911ecc0}{On\+Mouse\+Leave}} (wx\+Mouse\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Clears hover state when the cursor leaves the control. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a85aa4fb1512045a8ec3899962d74d4ce}{On\+Left\+Down}} (wx\+Mouse\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Marks the button as pressed and captures the mouse. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_ac8e537fe9ad619bed5afc937b9b1629f}{On\+Left\+Up}} (wx\+Mouse\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Releases the pressed state and emits a button event when clicked. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a8c245c40e199cc73a465a0fafb37d433}{On\+Key\+Down}} (wx\+Key\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles keyboard press activation for the space and enter keys. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a77740b147923064379396a306f918312}{On\+Key\+Up}} (wx\+Key\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Releases keyboard activation and produces a button event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a377e656ceac4855fa9fce13972bf428c}{On\+Focus}} (wx\+Focus\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Records focus and refreshes the button visuals. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_ae9e9acbfcf936259ca7cec00db9eb3a5}{On\+Kill\+Focus}} (wx\+Focus\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Clears focus and pressed state when the control loses focus. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_app_button_a9727a05ab8ef601440551e8066c37fee}{On\+Mouse\+Capture\+Lost}} (wx\+Mouse\+Capture\+Lost\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Resets the pressed state if mouse capture is lost unexpectedly. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_app_button_a96f17347fc7d23b10b307212ec8ab50c}\label{class_app_button_a96f17347fc7d23b10b307212ec8ab50c} 
+wx\+String {\bfseries label\+\_\+}
+\item 
+\Hypertarget{class_app_button_a5bbec82f2a4b33d400edd1de006d0cd0}\label{class_app_button_a5bbec82f2a4b33d400edd1de006d0cd0} 
+wx\+Colour {\bfseries base\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_aa0d8a36e2903dffcd740e321e954cc90}\label{class_app_button_aa0d8a36e2903dffcd740e321e954cc90} 
+wx\+Colour {\bfseries hover\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_a4e0ff019a2177cea711a5d7f91427079}\label{class_app_button_a4e0ff019a2177cea711a5d7f91427079} 
+wx\+Colour {\bfseries pressed\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_a126c714b1ac9bc059a660ac9a8f3d8f9}\label{class_app_button_a126c714b1ac9bc059a660ac9a8f3d8f9} 
+wx\+Colour {\bfseries border\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_a0ca920309a12b6ea706532d24b6ab201}\label{class_app_button_a0ca920309a12b6ea706532d24b6ab201} 
+wx\+Colour {\bfseries text\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_a353316195d1490299ee8a05eebd1d9ad}\label{class_app_button_a353316195d1490299ee8a05eebd1d9ad} 
+wx\+Colour {\bfseries hover\+Text\+Colour\+\_\+}
+\item 
+\Hypertarget{class_app_button_ad336ba89930d90a3a459921d7405eecb}\label{class_app_button_ad336ba89930d90a3a459921d7405eecb} 
+bool {\bfseries hovering\+\_\+}
+\item 
+\Hypertarget{class_app_button_ac759a89ec6b0e93a1acb5d19d35850d8}\label{class_app_button_ac759a89ec6b0e93a1acb5d19d35850d8} 
+bool {\bfseries pressed\+\_\+}
+\item 
+\Hypertarget{class_app_button_afb082444fab1886a204d233b29073a06}\label{class_app_button_afb082444fab1886a204d233b29073a06} 
+bool {\bfseries focused\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Custom button control used by the application UI. 
+
+Constructs the control for owner drawn painting, applies the label and style, adjusts the font, and connects the mouse, keyboard, focus, and paint events used. 
+
+\label{doc-constructors}
+\Hypertarget{class_app_button_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_app_button_a1fe16da7f6a76236a02ad1023dc8f2fd}\index{AppButton@{AppButton}!AppButton@{AppButton}}
+\index{AppButton@{AppButton}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{AppButton()}{AppButton()}}
+{\footnotesize\ttfamily \label{class_app_button_a1fe16da7f6a76236a02ad1023dc8f2fd} 
+App\+Button\+::\+App\+Button (\begin{DoxyParamCaption}\item[{wx\+Window \texorpdfstring{$\ast$}{*}}]{parent}{, }\item[{wx\+Window\+ID}]{id}{, }\item[{const wx\+String \&}]{label}{, }\item[{const wx\+Colour \&}]{base\+Colour}{ = {\ttfamily wxColour(92,~149,~209)}}\end{DoxyParamCaption})}
+
+
+
+Constructs a custom button and binds its input handlers. 
+
+Constructs the control for owner drawn painting, applies the label and style, adjusts the font, and connects the mouse, keyboard, focus, and paint events used.
+
+
+\begin{DoxyParams}{Parameters}
+{\em parent} & Parent window that owns the control \\
+\hline
+{\em id} & Window identifier for the control \\
+\hline
+{\em label} & Text displayed on the button \\
+\hline
+{\em base\+Colour} & Default background colour when idle \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_app_button_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_app_button_a851c5d0f3d2da332395112e8f3c7d471}\index{AppButton@{AppButton}!CurrentBackground@{CurrentBackground}}
+\index{CurrentBackground@{CurrentBackground}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{CurrentBackground()}{CurrentBackground()}}
+{\footnotesize\ttfamily \label{class_app_button_a851c5d0f3d2da332395112e8f3c7d471} 
+wx\+Colour App\+Button\+::\+Current\+Background (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Returns the background colour for the current interaction state. 
+
+The pressed colour takes priority over the hover colour so the button can clearly reflect a click in progress before falling back to its base colour
+
+\begin{DoxyReturn}{Returns}
+Idle, hover, or pressed background colour 
+\end{DoxyReturn}
+\Hypertarget{class_app_button_a30333054ff19b0a30cd14e6778b000ab}\index{AppButton@{AppButton}!CurrentTextColour@{CurrentTextColour}}
+\index{CurrentTextColour@{CurrentTextColour}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{CurrentTextColour()}{CurrentTextColour()}}
+{\footnotesize\ttfamily \label{class_app_button_a30333054ff19b0a30cd14e6778b000ab} 
+wx\+Colour App\+Button\+::\+Current\+Text\+Colour (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Returns the text colour for the current interaction state. 
+
+Hovering swaps the label to an alternate text colour for contrast with the white background on hover. While idle and pressed states keep the default label colour.
+
+\begin{DoxyReturn}{Returns}
+Text colour used when painting the label 
+\end{DoxyReturn}
+\Hypertarget{class_app_button_adf5245df56d410fd2f58b4b72094506c}\index{AppButton@{AppButton}!DoGetBestSize@{DoGetBestSize}}
+\index{DoGetBestSize@{DoGetBestSize}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{DoGetBestSize()}{DoGetBestSize()}}
+{\footnotesize\ttfamily \label{class_app_button_adf5245df56d410fd2f58b4b72094506c} 
+wx\+Size App\+Button\+::\+Do\+Get\+Best\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [private]}}
+
+
+
+Calculates the preferred size of the button from its label dimensions. 
+
+Measures the label using the font and adds both vertical and horizontal padding so that the it can be sized appropriately.
+
+\begin{DoxyReturn}{Returns}
+Best fit size for the button 
+\end{DoxyReturn}
+\Hypertarget{class_app_button_a377e656ceac4855fa9fce13972bf428c}\index{AppButton@{AppButton}!OnFocus@{OnFocus}}
+\index{OnFocus@{OnFocus}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnFocus()}{OnFocus()}}
+{\footnotesize\ttfamily \label{class_app_button_a377e656ceac4855fa9fce13972bf428c} 
+void App\+Button\+::\+On\+Focus (\begin{DoxyParamCaption}\item[{wx\+Focus\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Records focus and refreshes the button visuals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Focus event raised when the control gains focus \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_a8c245c40e199cc73a465a0fafb37d433}\index{AppButton@{AppButton}!OnKeyDown@{OnKeyDown}}
+\index{OnKeyDown@{OnKeyDown}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnKeyDown()}{OnKeyDown()}}
+{\footnotesize\ttfamily \label{class_app_button_a8c245c40e199cc73a465a0fafb37d433} 
+void App\+Button\+::\+On\+Key\+Down (\begin{DoxyParamCaption}\item[{wx\+Key\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles keyboard press activation for the space and enter keys. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Key event raised when a key is pressed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_a77740b147923064379396a306f918312}\index{AppButton@{AppButton}!OnKeyUp@{OnKeyUp}}
+\index{OnKeyUp@{OnKeyUp}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnKeyUp()}{OnKeyUp()}}
+{\footnotesize\ttfamily \label{class_app_button_a77740b147923064379396a306f918312} 
+void App\+Button\+::\+On\+Key\+Up (\begin{DoxyParamCaption}\item[{wx\+Key\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Releases keyboard activation and produces a button event. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Key event raised when a key is released \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_ae9e9acbfcf936259ca7cec00db9eb3a5}\index{AppButton@{AppButton}!OnKillFocus@{OnKillFocus}}
+\index{OnKillFocus@{OnKillFocus}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnKillFocus()}{OnKillFocus()}}
+{\footnotesize\ttfamily \label{class_app_button_ae9e9acbfcf936259ca7cec00db9eb3a5} 
+void App\+Button\+::\+On\+Kill\+Focus (\begin{DoxyParamCaption}\item[{wx\+Focus\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Clears focus and pressed state when the control loses focus. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Focus event raised when the control loses focus \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_a85aa4fb1512045a8ec3899962d74d4ce}\index{AppButton@{AppButton}!OnLeftDown@{OnLeftDown}}
+\index{OnLeftDown@{OnLeftDown}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnLeftDown()}{OnLeftDown()}}
+{\footnotesize\ttfamily \label{class_app_button_a85aa4fb1512045a8ec3899962d74d4ce} 
+void App\+Button\+::\+On\+Left\+Down (\begin{DoxyParamCaption}\item[{wx\+Mouse\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Marks the button as pressed and captures the mouse. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Mouse event raised when the left button is pressed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_ac8e537fe9ad619bed5afc937b9b1629f}\index{AppButton@{AppButton}!OnLeftUp@{OnLeftUp}}
+\index{OnLeftUp@{OnLeftUp}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnLeftUp()}{OnLeftUp()}}
+{\footnotesize\ttfamily \label{class_app_button_ac8e537fe9ad619bed5afc937b9b1629f} 
+void App\+Button\+::\+On\+Left\+Up (\begin{DoxyParamCaption}\item[{wx\+Mouse\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Releases the pressed state and emits a button event when clicked. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Mouse event raised when the left button is released \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_a9727a05ab8ef601440551e8066c37fee}\index{AppButton@{AppButton}!OnMouseCaptureLost@{OnMouseCaptureLost}}
+\index{OnMouseCaptureLost@{OnMouseCaptureLost}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnMouseCaptureLost()}{OnMouseCaptureLost()}}
+{\footnotesize\ttfamily \label{class_app_button_a9727a05ab8ef601440551e8066c37fee} 
+void App\+Button\+::\+On\+Mouse\+Capture\+Lost (\begin{DoxyParamCaption}\item[{wx\+Mouse\+Capture\+Lost\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Resets the pressed state if mouse capture is lost unexpectedly. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Mouse capture lost event raised by wx\+Widgets \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_aabd9477b2c8bed1fae4ee3d1d2c4465d}\index{AppButton@{AppButton}!OnMouseEnter@{OnMouseEnter}}
+\index{OnMouseEnter@{OnMouseEnter}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnMouseEnter()}{OnMouseEnter()}}
+{\footnotesize\ttfamily \label{class_app_button_aabd9477b2c8bed1fae4ee3d1d2c4465d} 
+void App\+Button\+::\+On\+Mouse\+Enter (\begin{DoxyParamCaption}\item[{wx\+Mouse\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Marks the button as hovered when the cursor enters the control. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Mouse event raised when the cursor enters the control \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_a1a2915d91e4b93f8736336941911ecc0}\index{AppButton@{AppButton}!OnMouseLeave@{OnMouseLeave}}
+\index{OnMouseLeave@{OnMouseLeave}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnMouseLeave()}{OnMouseLeave()}}
+{\footnotesize\ttfamily \label{class_app_button_a1a2915d91e4b93f8736336941911ecc0} 
+void App\+Button\+::\+On\+Mouse\+Leave (\begin{DoxyParamCaption}\item[{wx\+Mouse\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Clears hover state when the cursor leaves the control. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Mouse event raised when the cursor leaves the control \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_af40710ab4ad0f0a78e333c38aa13c740}\index{AppButton@{AppButton}!OnPaint@{OnPaint}}
+\index{OnPaint@{OnPaint}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{OnPaint()}{OnPaint()}}
+{\footnotesize\ttfamily \label{class_app_button_af40710ab4ad0f0a78e333c38aa13c740} 
+void App\+Button\+::\+On\+Paint (\begin{DoxyParamCaption}\item[{wx\+Paint\+Event \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Paints the button border, fill, focus outline, and centered label. 
+
+The button is rendered. The handler fills the rectangle, an optional dotted focus outine, measurers the label, and centers the text within the bounds.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Paint event raised by wx\+Widgets \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_app_button_aa6371a821f418a59d7fe937e58eba152}\index{AppButton@{AppButton}!UpdateBackground@{UpdateBackground}}
+\index{UpdateBackground@{UpdateBackground}!AppButton@{AppButton}}
+\doxysubsubsection{\texorpdfstring{UpdateBackground()}{UpdateBackground()}}
+{\footnotesize\ttfamily \label{class_app_button_aa6371a821f418a59d7fe937e58eba152} 
+void App\+Button\+::\+Update\+Background (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Refreshes the control after a state change affects its appearance. 
+
+Calling Refresh schedules a repaint so user interactions immediately update the buttons custom drawn visuals 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_app_button_8h}{App\+Button.\+h}}\item 
+src/\mbox{\hyperlink{_app_button_8cpp}{App\+Button.\+cpp}}\end{DoxyCompactItemize}

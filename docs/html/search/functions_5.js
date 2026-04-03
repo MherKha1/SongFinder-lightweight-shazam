@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['generatehashes_0',['generateHashes',['../class_finger_printer.html#a6d80be6460533515b81656f345ef0204',1,'FingerPrinter']]],
+  ['getartist_1',['getArtist',['../class_song.html#a0e3ea38ab798043d79426829e9774cc4',1,'Song']]],
+  ['getbuffer_2',['getBuffer',['../class_microphone_recorder.html#ab2d064186cf30f0ce14337cb207e001a',1,'MicrophoneRecorder']]],
+  ['getframesize_3',['getFrameSize',['../class_finger_printer.html#a74825a4963096a08e10c0f5d93384078',1,'FingerPrinter']]],
+  ['gethopsize_4',['getHopSize',['../class_finger_printer.html#add53da7a3b68e7011a29e1171f3c3ac5',1,'FingerPrinter']]],
+  ['getid_5',['getID',['../class_song.html#a33c7b2e2f2787fa401903cbaae6a4a93',1,'Song']]],
+  ['getlasterror_6',['getLastError',['../class_app.html#a15a9d74ce7e4dbf6ea73b7cfefafa7f8',1,'App::getLastError()'],['../class_microphone_recorder.html#a12859a2ba0cbf778ef772333de2528ba',1,'MicrophoneRecorder::getLastError()']]],
+  ['getmaxpairsperpeak_7',['getMaxPairsPerPeak',['../class_finger_printer.html#a3aef64fce669e0ac9fcb77f2150f61fa',1,'FingerPrinter']]],
+  ['getneighborhoodfrequencyradius_8',['getNeighborhoodFrequencyRadius',['../class_finger_printer.html#a21e5c4a151c58a58b7a7beaa76b8d134',1,'FingerPrinter']]],
+  ['getneighborhoodtimeradius_9',['getNeighborhoodTimeRadius',['../class_finger_printer.html#a5ef7c7228d6aaf85dfbe5dbeda1db0bc',1,'FingerPrinter']]],
+  ['getpeakthreshold_10',['getPeakThreshold',['../class_finger_printer.html#acd7ffb2aae7d23fc69e8d15ad63d5e9e',1,'FingerPrinter']]],
+  ['getrecordedsamples_11',['getRecordedSamples',['../class_app.html#aab70e33a6d2685091de4cdfb144a5003',1,'App']]],
+  ['getselectedmicrophonename_12',['getSelectedMicrophoneName',['../class_app.html#aa60b4196a649fd586c32559143f9079e',1,'App::getSelectedMicrophoneName()'],['../class_microphone_recorder.html#a7a0d088c4f0dfe81bb1e6cad4f4117ac',1,'MicrophoneRecorder::getSelectedMicrophoneName()']]],
+  ['getsongdetails_13',['getSongDetails',['../class_database_handler.html#a889e6024c31849ec92dbe5b713bbb161',1,'DatabaseHandler']]],
+  ['gettargetzonefrequencywidth_14',['getTargetZoneFrequencyWidth',['../class_finger_printer.html#a4014910b3d0e7c74efcbfdbbcad5a666',1,'FingerPrinter']]],
+  ['gettargetzonetimeoffset_15',['getTargetZoneTimeOffset',['../class_finger_printer.html#a19345124a818d240e9eea45e206fe25b',1,'FingerPrinter']]],
+  ['gettargetzonetimewidth_16',['getTargetZoneTimeWidth',['../class_finger_printer.html#a2d544c54ad3e9ebb780db2f3ca6be9c7',1,'FingerPrinter']]],
+  ['gettitle_17',['getTitle',['../class_song.html#ab7d1e83dd86f4220183d92149b108c0a',1,'Song']]]
+];

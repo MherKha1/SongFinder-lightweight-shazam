@@ -1,0 +1,87 @@
+\doxysection{Microphone\+Recorder.\+h}
+\hypertarget{_microphone_recorder_8h_source}{}\label{_microphone_recorder_8h_source}\index{include/MicrophoneRecorder.h@{include/MicrophoneRecorder.h}}
+\mbox{\hyperlink{_microphone_recorder_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ MICROPHONE\_RECORDER\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ MICROPHONE\_RECORDER\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <portaudio.h>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_microphone_recorder_aee3467c23e28f2e52a98c8a233dc24f4}{MicrophoneRecorder}}\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_microphone_recorder_1_1_microphone_device}{MicrophoneDevice}}\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ deviceIndex;}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ std::string\ name;}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isDefault;}
+\DoxyCodeLine{00035\ \ \ \ \ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_microphone_recorder_aee3467c23e28f2e52a98c8a233dc24f4}{MicrophoneRecorder}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{class_microphone_recorder_a6d8b59d7147c54b9f07d25a86fe82efa}{\string~MicrophoneRecorder}}();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_a636b7f8e994a305c2c12ce4340d3873b}{initialize}}();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \ \ \ \ std::vector<MicrophoneDevice>\ \mbox{\hyperlink{class_microphone_recorder_aebe829b2ce35625304d0f301b0c58e2b}{listAvailableMicrophones}}();}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_aec98f475d77cfbe2592cbe184e396231}{selectMicrophone}}(\textcolor{keywordtype}{int}\ deviceIndex);}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_a25645c0a1b875cc43e6bb01a6cc8e81c}{microphoneAvailable}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_ac98bb8b1c54ced377fa08ba520ce1368}{startRecording}}();}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_microphone_recorder_a41dd7919e61739a382a0e495e706aa04}{stopRecording}}();}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_microphone_recorder_a36b2f4665fbbd3914ce3d63940b3b122}{shutdown}}();}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<float>\&\ \mbox{\hyperlink{class_microphone_recorder_ab2d064186cf30f0ce14337cb207e001a}{getBuffer}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_afe4812b42d70d5b826e3e62bed73ab3c}{isRecording}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_microphone_recorder_a7a0d088c4f0dfe81bb1e6cad4f4117ac}{getSelectedMicrophoneName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_microphone_recorder_a12859a2ba0cbf778ef772333de2528ba}{getLastError}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00138\ \ \ \ \ PaStream*\ \mbox{\hyperlink{class_microphone_recorder_aea9089d076e979ab6d34855040d18057}{stream\_}};}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00143\ \ \ \ \ PaDeviceIndex\ \mbox{\hyperlink{class_microphone_recorder_a944de815c7844a43a8913bec99825a83}{inputDevice\_}};}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00148\ \ \ \ \ std::vector<float>\ \mbox{\hyperlink{class_microphone_recorder_a5f0645b940d6409190e7afa9e62a0a2e}{audioBuffer\_}};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00153\ \ \ \ \ std::atomic<bool>\ \mbox{\hyperlink{class_microphone_recorder_ae02c9f5f60c42538cc2c9684c861f579}{recording\_}};}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_a4e89327d1f88473d563c33f5253513f5}{initialized\_}};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00163\ \ \ \ \ std::string\ \mbox{\hyperlink{class_microphone_recorder_ad669fb282029193b125bb06151d24dfa}{selectedMicName\_}};}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00168\ \ \ \ \ std::string\ \mbox{\hyperlink{class_microphone_recorder_a9ce4e6fb70f60112e18dadd0e0ad10ce}{lastError\_}};}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_microphone_recorder_a06c93b361661d3a5fc98aec615326544}{kSampleRate}}\ =\ 44100.0;}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{class_microphone_recorder_afec45a60e2706f6c4cd58c37b04fa23b}{kFramesPerBuffer}}\ =\ 256;}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_microphone_recorder_abd43ece06ec34131a756914a9f374468}{kChannels}}\ =\ 1;}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_a90e3a200a2e47ae0e6d82e430e947af9}{findDefaultMicrophone}}();}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_microphone_recorder_a5de6023d6b6147b696ec9fbc998c6e2a}{initializePortAudio}}();}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_microphone_recorder_ad9ea94faa265d44e75ca608ef918f933}{audioCallback}}(}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ inputBuffer,}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ outputBuffer,}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ framesPerBuffer,}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ PaStreamCallbackTimeInfo*\ timeInfo,}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ PaStreamCallbackFlags\ statusFlags,}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ userData}
+\DoxyCodeLine{00216\ \ \ \ \ );}
+\DoxyCodeLine{00217\ \};}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

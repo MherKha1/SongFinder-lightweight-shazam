@@ -1,0 +1,113 @@
+\doxysection{Song Class Reference}
+\hypertarget{class_song}{}\label{class_song}\index{Song@{Song}}
+
+
+Represents a song stored in the database.  
+
+
+
+
+{\ttfamily \#include $<$Song.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_song_a43c9afee302f2bbe3ef1e299f5d43e69}{Song}} (int \mbox{\hyperlink{class_song_a4e4f0f1aa2f30855a1d5d1db2599e753}{id}}, const std\+::string \&\mbox{\hyperlink{class_song_acb0239ffa443b0a31277ed4e74b2f712}{title}}, const std\+::string \&\mbox{\hyperlink{class_song_aafa16527b221f910c0bb43bcd9a4dab2}{artist}})
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_song}{Song} with the given ID, title, and artist. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_song_a33c7b2e2f2787fa401903cbaae6a4a93}{get\+ID}} () const
+\begin{DoxyCompactList}\small\item\em Returns the unique database ID of the song. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_song_ab7d1e83dd86f4220183d92149b108c0a}{get\+Title}} () const
+\begin{DoxyCompactList}\small\item\em Returns the title of the song. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_song_a0e3ea38ab798043d79426829e9774cc4}{get\+Artist}} () const
+\begin{DoxyCompactList}\small\item\em Returns the artist of the song. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_song_a4e4f0f1aa2f30855a1d5d1db2599e753}\label{class_song_a4e4f0f1aa2f30855a1d5d1db2599e753} 
+int {\bfseries id}
+\begin{DoxyCompactList}\small\item\em Unique identifier assigned by the database. \end{DoxyCompactList}\item 
+\Hypertarget{class_song_acb0239ffa443b0a31277ed4e74b2f712}\label{class_song_acb0239ffa443b0a31277ed4e74b2f712} 
+std\+::string {\bfseries title}
+\begin{DoxyCompactList}\small\item\em Title of the song. \end{DoxyCompactList}\item 
+\Hypertarget{class_song_aafa16527b221f910c0bb43bcd9a4dab2}\label{class_song_aafa16527b221f910c0bb43bcd9a4dab2} 
+std\+::string {\bfseries artist}
+\begin{DoxyCompactList}\small\item\em Name of the performing artist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a song stored in the database. 
+
+\doxylink{class_song}{Song} is a lightweight data container that holds the unique identifier, title, and artist of a song retrieved from or stored into the database. It is returned by \doxylink{class_database_handler}{Database\+Handler} when a match is found. 
+
+\label{doc-constructors}
+\Hypertarget{class_song_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_song_a43c9afee302f2bbe3ef1e299f5d43e69}\index{Song@{Song}!Song@{Song}}
+\index{Song@{Song}!Song@{Song}}
+\doxysubsubsection{\texorpdfstring{Song()}{Song()}}
+{\footnotesize\ttfamily \label{class_song_a43c9afee302f2bbe3ef1e299f5d43e69} 
+Song\+::\+Song (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const std\+::string \&}]{title}{, }\item[{const std\+::string \&}]{artist}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_song}{Song} with the given ID, title, and artist. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique database identifier for the song \\
+\hline
+{\em title} & Title of the song \\
+\hline
+{\em artist} & Name of the artist \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_song_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_song_a0e3ea38ab798043d79426829e9774cc4}\index{Song@{Song}!getArtist@{getArtist}}
+\index{getArtist@{getArtist}!Song@{Song}}
+\doxysubsubsection{\texorpdfstring{getArtist()}{getArtist()}}
+{\footnotesize\ttfamily \label{class_song_a0e3ea38ab798043d79426829e9774cc4} 
+std\+::string Song\+::get\+Artist (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the artist of the song. 
+
+\begin{DoxyReturn}{Returns}
+std\+::string Artist name 
+\end{DoxyReturn}
+\Hypertarget{class_song_a33c7b2e2f2787fa401903cbaae6a4a93}\index{Song@{Song}!getID@{getID}}
+\index{getID@{getID}!Song@{Song}}
+\doxysubsubsection{\texorpdfstring{getID()}{getID()}}
+{\footnotesize\ttfamily \label{class_song_a33c7b2e2f2787fa401903cbaae6a4a93} 
+int Song\+::get\+ID (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the unique database ID of the song. 
+
+\begin{DoxyReturn}{Returns}
+int \doxylink{class_song}{Song} ID 
+\end{DoxyReturn}
+\Hypertarget{class_song_ab7d1e83dd86f4220183d92149b108c0a}\index{Song@{Song}!getTitle@{getTitle}}
+\index{getTitle@{getTitle}!Song@{Song}}
+\doxysubsubsection{\texorpdfstring{getTitle()}{getTitle()}}
+{\footnotesize\ttfamily \label{class_song_ab7d1e83dd86f4220183d92149b108c0a} 
+std\+::string Song\+::get\+Title (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns the title of the song. 
+
+\begin{DoxyReturn}{Returns}
+std\+::string \doxylink{class_song}{Song} title 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_song_8h}{Song.\+h}}\item 
+src/\mbox{\hyperlink{_song_8cpp}{Song.\+cpp}}\end{DoxyCompactItemize}

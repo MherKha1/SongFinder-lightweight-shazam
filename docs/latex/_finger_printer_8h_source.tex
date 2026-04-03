@@ -1,0 +1,80 @@
+\doxysection{Finger\+Printer.\+h}
+\hypertarget{_finger_printer_8h_source}{}\label{_finger_printer_8h_source}\index{include/FingerPrinter.h@{include/FingerPrinter.h}}
+\mbox{\hyperlink{_finger_printer_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <fftw3.h>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_finger_print_8h}{FingerPrint.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_peak_8h}{Peak.h}}"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_finger_printer_acd22247e08ff34048cfa55eb60148be1}{FingerPrinter}}\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{class_finger_printer_acd22247e08ff34048cfa55eb60148be1}{FingerPrinter}}(\textcolor{keywordtype}{int}\ frameSize\ =\ 2048,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ hopSize\ =\ 256,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ peakThreshold\ =\ 4.0,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ neighborhoodTimeRadius\ =\ 1,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ neighborhoodFrequencyRadius\ =\ 8,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneTimeOffset\ =\ 1,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneTimeWidth\ =\ 20,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneFrequencyWidth\ =\ 100,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ maxPairsPerPeak\ =\ 5);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00061\ \ \ \ \ std::vector<Fingerprint>\ \mbox{\hyperlink{class_finger_printer_ac64ae6a4774a52d98a704c221cc3132a}{createFingerprints}}(\textcolor{keyword}{const}\ std::vector<double>\&\ audioSamples)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00074\ \ \ \ \ std::vector<std::vector<double>>\ \mbox{\hyperlink{class_finger_printer_a529364e3470c9a6d11a210277d7d2d4d}{computeMagnitudeSpectrogram}}(\textcolor{keyword}{const}\ std::vector<double>\&\ audioSamples)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00082\ \ \ \ \ std::vector<Peak>\ \mbox{\hyperlink{class_finger_printer_af0a7013fd05abcf5ecad909c0d450977}{findPeaks}}(\textcolor{keyword}{const}\ std::vector<std::vector<double>>\&\ spectrogram)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00090\ \ \ \ \ std::vector<Fingerprint>\ \mbox{\hyperlink{class_finger_printer_a6d80be6460533515b81656f345ef0204}{generateHashes}}(\textcolor{keyword}{const}\ std::vector<Peak>\&\ peaks)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a74825a4963096a08e10c0f5d93384078}{getFrameSize}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_add53da7a3b68e7011a29e1171f3c3ac5}{getHopSize}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_finger_printer_acd7ffb2aae7d23fc69e8d15ad63d5e9e}{getPeakThreshold}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a5ef7c7228d6aaf85dfbe5dbeda1db0bc}{getNeighborhoodTimeRadius}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a21e5c4a151c58a58b7a7beaa76b8d134}{getNeighborhoodFrequencyRadius}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a19345124a818d240e9eea45e206fe25b}{getTargetZoneTimeOffset}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a2d544c54ad3e9ebb780db2f3ca6be9c7}{getTargetZoneTimeWidth}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a4014910b3d0e7c74efcbfdbbcad5a666}{getTargetZoneFrequencyWidth}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_finger_printer_a3aef64fce669e0ac9fcb77f2150f61fa}{getMaxPairsPerPeak}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ Public\ for\ testing\ purposes}}
+\DoxyCodeLine{00147\ \textcolor{comment}{//private:}}
+\DoxyCodeLine{00154\ \ \ \ \ std::vector<std::vector<double>>\ \mbox{\hyperlink{class_finger_printer_ae0b986cebbe837c9c2ef67b756804144}{splitIntoFrames}}(\textcolor{keyword}{const}\ std::vector<double>\&\ audioSamples)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_finger_printer_abb7651ef0f744819e349658b044fdbb6}{applyHannWindow}}(std::vector<double>\&\ frame)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00171\ \ \ \ \ std::size\_t\ \mbox{\hyperlink{class_finger_printer_a6545ec7fe406007c975185aef4b960a4}{computeHash}}(\textcolor{keywordtype}{int}\ anchorFrequency,\ \textcolor{keywordtype}{int}\ targetFrequency,\ \textcolor{keywordtype}{int}\ deltaTime)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_finger_printer_a5404f95fe6c84a4418440d0f5c1d035b}{isLocalMaximum}}(\textcolor{keyword}{const}\ std::vector<std::vector<double>>\&\ spectrogram,}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ centerTime,}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ centerFrequency)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{int}\ frameSize;\ \textcolor{comment}{//Number\ of\ samples\ per\ FFT\ frame}}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{keywordtype}{int}\ hopSize;\ \textcolor{comment}{//Number\ of\ samples\ advanced\ between\ frames}}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordtype}{double}\ peakThreshold;\ \textcolor{comment}{//Minimum\ magnitude\ required\ for\ a\ peak\ candidate}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{int}\ neighborhoodTimeRadius;\ \textcolor{comment}{//Time\ radius\ used\ for\ local\ maximum\ checks}}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordtype}{int}\ neighborhoodFrequencyRadius;\ \textcolor{comment}{//Frequency\ radius\ used\ for\ local\ maximum\ checks}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneTimeOffset;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//Time\ offset\ from\ anchor\ peak\ to\ start\ target\ pairing}}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneTimeWidth;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//Width\ of\ the\ target\ zone\ in\ time}}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordtype}{int}\ targetZoneFrequencyWidth;\ \ \ \ \ \textcolor{comment}{//Width\ of\ the\ target\ zone\ in\ frequency}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordtype}{int}\ maxPairsPerPeak;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//Maximum\ target\ pairs\ allowed\ per\ anchor\ peak}}
+\DoxyCodeLine{00197\ \};}
+
+\end{DoxyCode}

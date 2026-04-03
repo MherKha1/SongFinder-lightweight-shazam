@@ -1,0 +1,64 @@
+\doxysection{App.\+h}
+\hypertarget{_app_8h_source}{}\label{_app_8h_source}\index{include/App.h@{include/App.h}}
+\mbox{\hyperlink{_app_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_database_handler_8h}{DatabaseHandler.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_finger_printer_8h}{FingerPrinter.h}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_microphone_recorder_8h}{MicrophoneRecorder.h}}"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_song_8h}{Song.h}}"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_app_a16f42b8b47face6aca7a9ecb08423d84}{App}}\ \{}
+\DoxyCodeLine{00034\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_app_a16f42b8b47face6aca7a9ecb08423d84}{App}}(\textcolor{keyword}{const}\ std::string\&\ databasePath\ =\ \textcolor{stringliteral}{"{}songs.db"{}});}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a40bb51e09331fcb0c88d5dc5451729e7}{initialize}}();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_a94b235080dc3fc65d8e926a3fd97bea2}{shutdown}}();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a4efc553081878314eb570920d76c7f78}{startRecording}}();}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a2754170a4242b491fd0567dd5aca3d6a}{stopRecording}}();}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a2506a46899cf1f76383a64774786e2c3}{stopRecordingAndIdentify}}(\mbox{\hyperlink{class_song}{Song}}\&\ matchedSong);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a125671916d5ec256cc724033331c4ceb}{identifySongFromSamples}}(\textcolor{keyword}{const}\ std::vector<double>\&\ audioSamples,\ \mbox{\hyperlink{class_song}{Song}}\&\ matchedSong);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_abd500ac60636dbf330d3d81332650839}{addSongToDatabase}}(\textcolor{keyword}{const}\ std::string\&\ title,}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ artist,}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<double>\&\ audioSamples);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_ac63d3db160aa9e827b7bb48abed111e3}{stopRecordingAndAddSong}}(\textcolor{keyword}{const}\ std::string\&\ title,\ \textcolor{keyword}{const}\ std::string\&\ artist);}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_aff3e6b7990b54bb6d68ad745488c16eb}{isInitialized}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a41317649d1b23680dcd0e29b9426a77f}{isRecording}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00137\ \ \ \ \ std::vector<MicrophoneRecorder::MicrophoneDevice>\ \mbox{\hyperlink{class_app_a147f35832a2dce35899c026dd0f4cb84}{listAvailableMicrophones}}();}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_app_a00e62d62ae464bda611416fd0bab716c}{selectMicrophone}}(\textcolor{keywordtype}{int}\ deviceIndex);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_app_aa60b4196a649fd586c32559143f9079e}{getSelectedMicrophoneName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{class_app_a15a9d74ce7e4dbf6ea73b7cfefafa7f8}{getLastError}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00163\ \ \ \ \ std::string\ databasePath\_;}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{class_database_handler}{DatabaseHandler}}\ databaseHandler\_;}
+\DoxyCodeLine{00165\ \ \ \ \ \mbox{\hyperlink{class_finger_printer}{FingerPrinter}}\ fingerPrinter\_;}
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{class_microphone_recorder}{MicrophoneRecorder}}\ microphoneRecorder\_;}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordtype}{bool}\ initialized\_;}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordtype}{bool}\ recordingInProgress\_;}
+\DoxyCodeLine{00169\ \ \ \ \ std::string\ lastError\_;}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_app_a4c0839522284767a278ab5efaa86450f}{setError}}(\textcolor{keyword}{const}\ std::string\&\ message);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00183\ \ \ \ \ std::vector<double>\ \mbox{\hyperlink{class_app_aab70e33a6d2685091de4cdfb144a5003}{getRecordedSamples}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00184\ \};}
+
+\end{DoxyCode}

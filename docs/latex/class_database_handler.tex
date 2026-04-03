@@ -1,0 +1,285 @@
+\doxysection{Database\+Handler Class Reference}
+\hypertarget{class_database_handler}{}\label{class_database_handler}\index{DatabaseHandler@{DatabaseHandler}}
+
+
+Manages all interactions with the SQLite fingerprint database.  
+
+
+
+
+{\ttfamily \#include $<$Database\+Handler.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_database_handler_ac27357d3431faf4fd6810483a24a43fd}{Database\+Handler}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_database_handler}{Database\+Handler} in a disconnected state. \end{DoxyCompactList}\item 
+\Hypertarget{class_database_handler_a54cc84549167c9d6a94ba686cf64a27f}\label{class_database_handler_a54cc84549167c9d6a94ba686cf64a27f} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Database\+Handler} ()
+\begin{DoxyCompactList}\small\item\em Destructor — disconnects from the database if still connected. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_database_handler_ade4284287ff77dd6a47dfe12aad16338}{connect}} (const std\+::string \&path)
+\begin{DoxyCompactList}\small\item\em Opens (or creates) the SQLite database at the given path. \end{DoxyCompactList}\item 
+\Hypertarget{class_database_handler_a66a28dd8e7e5515fe370c43a4c065980}\label{class_database_handler_a66a28dd8e7e5515fe370c43a4c065980} 
+void {\bfseries disconnect} ()
+\begin{DoxyCompactList}\small\item\em Closes the database connection and releases resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_database_handler_a9381fc26713aee5b3fa164bf6c08173c}{add\+Song}} (const std\+::string \&title, const std\+::string \&artist)
+\begin{DoxyCompactList}\small\item\em Inserts a new song record into the database. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_database_handler_a3cc866ee0daa3442321d98f168754fa5}{add\+Fingerprints}} (const std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \&fingerprints, int song\+ID)
+\begin{DoxyCompactList}\small\item\em Inserts a collection of fingerprints associated with a song. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{class_database_handler_aa05974883ac53b9f53e3dfa5b589e551}{find\+Matches}} (const std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \&fingerprints)
+\begin{DoxyCompactList}\small\item\em Queries the database for songs that match the given fingerprints. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_song}{Song}} \mbox{\hyperlink{class_database_handler_a889e6024c31849ec92dbe5b713bbb161}{get\+Song\+Details}} (int song\+ID)
+\begin{DoxyCompactList}\small\item\em Retrieves the metadata for a song by its ID. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_database_handler_a69021982fe7848e47efe623afde1e3aa}{is\+Connected}} () const
+\begin{DoxyCompactList}\small\item\em Returns whether the database is currently connected. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_database_handler_a4c36fd71f2824e9b3f4d40481985e20f}{initialize\+Tables}} ()
+\begin{DoxyCompactList}\small\item\em Creates the songs and fingerprints tables if they do not exist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_database_handler_a4931376faae49342bef63f82c1f7a0fd}\label{class_database_handler_a4931376faae49342bef63f82c1f7a0fd} 
+sqlite3 \texorpdfstring{$\ast$}{*} {\bfseries db}
+\begin{DoxyCompactList}\small\item\em Raw SQLite database handle. \end{DoxyCompactList}\item 
+\Hypertarget{class_database_handler_ae17cb13e8041ce5b0969592e1832b9f1}\label{class_database_handler_ae17cb13e8041ce5b0969592e1832b9f1} 
+std\+::string {\bfseries db\+Path}
+\begin{DoxyCompactList}\small\item\em Filesystem path of the open database. \end{DoxyCompactList}\item 
+\Hypertarget{class_database_handler_afeb0357f8ba0666f45109a278345b031}\label{class_database_handler_afeb0357f8ba0666f45109a278345b031} 
+bool {\bfseries connected}
+\begin{DoxyCompactList}\small\item\em Tracks whether the database is currently open. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages all interactions with the SQLite fingerprint database. 
+
+\doxylink{class_database_handler}{Database\+Handler} is responsible for opening and closing the database, inserting songs and their fingerprints, and querying the database to find matching songs based on a set of query fingerprints.
+
+The database contains two tables\+:
+\begin{DoxyItemize}
+\item songs\+: stores song metadata (id, title, artist)
+\item fingerprints\+: stores fingerprint hashes linked to a song ID
+\end{DoxyItemize}
+
+A voting strategy is used during matching\+: each fingerprint hash that appears in both the query and the database casts a vote for its song. Songs are returned ranked by vote count. 
+
+\label{doc-constructors}
+\Hypertarget{class_database_handler_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_database_handler_ac27357d3431faf4fd6810483a24a43fd}\index{DatabaseHandler@{DatabaseHandler}!DatabaseHandler@{DatabaseHandler}}
+\index{DatabaseHandler@{DatabaseHandler}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{DatabaseHandler()}{DatabaseHandler()}}
+{\footnotesize\ttfamily \label{class_database_handler_ac27357d3431faf4fd6810483a24a43fd} 
+Database\+Handler\+::\+Database\+Handler (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_database_handler}{Database\+Handler} in a disconnected state. 
+
+The database is not opened until \doxylink{class_database_handler_ade4284287ff77dd6a47dfe12aad16338}{connect()} is called. 
+
+\label{doc-func-members}
+\Hypertarget{class_database_handler_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_database_handler_a3cc866ee0daa3442321d98f168754fa5}\index{DatabaseHandler@{DatabaseHandler}!addFingerprints@{addFingerprints}}
+\index{addFingerprints@{addFingerprints}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{addFingerprints()}{addFingerprints()}}
+{\footnotesize\ttfamily \label{class_database_handler_a3cc866ee0daa3442321d98f168754fa5} 
+void Database\+Handler\+::add\+Fingerprints (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \&}]{fingerprints}{, }\item[{int}]{song\+ID}{}\end{DoxyParamCaption})}
+
+
+
+Inserts a collection of fingerprints associated with a song. 
+
+Inserts a collection of fingerprints linked to a song.
+
+Each fingerprint\textquotesingle{}s hash value, anchor time, anchor frequency, and delta time are stored alongside the given song ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fingerprints} & Vector of \doxylink{struct_fingerprint}{Fingerprint} objects to store \\
+\hline
+{\em song\+ID} & ID of the song these fingerprints belong to\\
+\hline
+\end{DoxyParams}
+All inserts are wrapped in a single transaction for performance.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fingerprints} & Vector of \doxylink{struct_fingerprint}{Fingerprint} objects to store \\
+\hline
+{\em song\+ID} & ID of the song these fingerprints belong to \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_database_handler_a9381fc26713aee5b3fa164bf6c08173c}\index{DatabaseHandler@{DatabaseHandler}!addSong@{addSong}}
+\index{addSong@{addSong}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{addSong()}{addSong()}}
+{\footnotesize\ttfamily \label{class_database_handler_a9381fc26713aee5b3fa164bf6c08173c} 
+int Database\+Handler\+::add\+Song (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{title}{, }\item[{const std\+::string \&}]{artist}{}\end{DoxyParamCaption})}
+
+
+
+Inserts a new song record into the database. 
+
+Inserts a new song record into the songs table.
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & Title of the song \\
+\hline
+{\em artist} & Name of the artist \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The assigned song ID on success, or -\/1 on failure
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em title} & Title of the song \\
+\hline
+{\em artist} & Name of the artist \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Assigned song ID on success, or -\/1 on failure 
+\end{DoxyReturn}
+\Hypertarget{class_database_handler_ade4284287ff77dd6a47dfe12aad16338}\index{DatabaseHandler@{DatabaseHandler}!connect@{connect}}
+\index{connect@{connect}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}}
+{\footnotesize\ttfamily \label{class_database_handler_ade4284287ff77dd6a47dfe12aad16338} 
+bool Database\+Handler\+::connect (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Opens (or creates) the SQLite database at the given path. 
+
+If the database file does not exist it will be created. On success, both the songs and fingerprints tables are initialized if they are not already present.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to the SQLite database file \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the connection succeeds 
+
+false if the connection or table initialization fails
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to the SQLite database file \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the connection and table initialization succeed 
+
+false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_database_handler_aa05974883ac53b9f53e3dfa5b589e551}\index{DatabaseHandler@{DatabaseHandler}!findMatches@{findMatches}}
+\index{findMatches@{findMatches}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{findMatches()}{findMatches()}}
+{\footnotesize\ttfamily \label{class_database_handler_aa05974883ac53b9f53e3dfa5b589e551} 
+std\+::vector$<$ int $>$ Database\+Handler\+::find\+Matches (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{struct_fingerprint}{Fingerprint}} $>$ \&}]{fingerprints}{}\end{DoxyParamCaption})}
+
+
+
+Queries the database for songs that match the given fingerprints. 
+
+Each matching hash casts a vote for its associated song. The returned vector is sorted in descending order by vote count so the best match appears first.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fingerprints} & Query fingerprints generated from captured audio \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of song IDs sorted by descending match count
+\end{DoxyReturn}
+Each hash in the query that also appears in the database casts one vote for the song it belongs to. The results are sorted by descending vote count so the best candidate is first.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fingerprints} & Query fingerprints generated from captured audio \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of song IDs sorted by descending match count 
+\end{DoxyReturn}
+\Hypertarget{class_database_handler_a889e6024c31849ec92dbe5b713bbb161}\index{DatabaseHandler@{DatabaseHandler}!getSongDetails@{getSongDetails}}
+\index{getSongDetails@{getSongDetails}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{getSongDetails()}{getSongDetails()}}
+{\footnotesize\ttfamily \label{class_database_handler_a889e6024c31849ec92dbe5b713bbb161} 
+\mbox{\hyperlink{class_song}{Song}} Database\+Handler\+::get\+Song\+Details (\begin{DoxyParamCaption}\item[{int}]{song\+ID}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves the metadata for a song by its ID. 
+
+Retrieves the metadata for a song by its database ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em song\+ID} & Database ID of the song to look up \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{class_song}{Song} object containing the id, title, and artist. Returns a \doxylink{class_song}{Song} with id = -\/1 if no record is found.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em song\+ID} & Database ID of the song to look up \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{class_song}{Song} object with the matching record. Returns a \doxylink{class_song}{Song} with id = -\/1 if no record is found. 
+\end{DoxyReturn}
+\Hypertarget{class_database_handler_a4c36fd71f2824e9b3f4d40481985e20f}\index{DatabaseHandler@{DatabaseHandler}!initializeTables@{initializeTables}}
+\index{initializeTables@{initializeTables}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{initializeTables()}{initializeTables()}}
+{\footnotesize\ttfamily \label{class_database_handler_a4c36fd71f2824e9b3f4d40481985e20f} 
+bool Database\+Handler\+::initialize\+Tables (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Creates the songs and fingerprints tables if they do not exist. 
+
+Creates the songs and fingerprints tables if they do not already exist.
+
+Called internally by \doxylink{class_database_handler_ade4284287ff77dd6a47dfe12aad16338}{connect()} after a successful database open.
+
+\begin{DoxyReturn}{Returns}
+true if both tables were created or already exist 
+
+false if any SQL statement fails
+\end{DoxyReturn}
+songs table\+: id INTEGER PRIMARY KEY AUTOINCREMENT title TEXT NOT NULL artist TEXT NOT NULL
+
+fingerprints table\+: id INTEGER PRIMARY KEY AUTOINCREMENT song\+\_\+id INTEGER NOT NULL (foreign key → songs.\+id) hash\+\_\+value INTEGER NOT NULL anchor\+\_\+time INTEGER NOT NULL anchor\+\_\+frequency INTEGER NOT NULL delta\+\_\+time INTEGER NOT NULL
+
+\begin{DoxyReturn}{Returns}
+true if both tables exist or were successfully created 
+
+false if any SQL statement fails 
+\end{DoxyReturn}
+\Hypertarget{class_database_handler_a69021982fe7848e47efe623afde1e3aa}\index{DatabaseHandler@{DatabaseHandler}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!DatabaseHandler@{DatabaseHandler}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily \label{class_database_handler_a69021982fe7848e47efe623afde1e3aa} 
+bool Database\+Handler\+::is\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns whether the database is currently connected. 
+
+\begin{DoxyReturn}{Returns}
+true if connected 
+
+false otherwise 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_database_handler_8h}{Database\+Handler.\+h}}\item 
+src/\mbox{\hyperlink{_database_handler_8cpp}{Database\+Handler.\+cpp}}\end{DoxyCompactItemize}

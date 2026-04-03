@@ -1,0 +1,74 @@
+\doxysection{Peak Struct Reference}
+\hypertarget{struct_peak}{}\label{struct_peak}\index{Peak@{Peak}}
+
+
+Represents a strong local peak in a spectrogram.  
+
+
+
+
+{\ttfamily \#include $<$Peak.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_peak_a0d3ce6f0301256af4d28fe47bf4f4b54}{Peak}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a default \doxylink{struct_peak}{Peak}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_peak_a8583e5b039afa0b29eafa5e2a80cd634}{Peak}} (int time\+Index, int frequency\+Bin, double magnitude)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{struct_peak}{Peak} with explicit values. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{struct_peak_a9302e4bb4aab33253c49f00f9e29793c}\label{struct_peak_a9302e4bb4aab33253c49f00f9e29793c} 
+int {\bfseries time\+Index}
+\item 
+\Hypertarget{struct_peak_ab297ac6ab48185ed944e490a744b646a}\label{struct_peak_ab297ac6ab48185ed944e490a744b646a} 
+int {\bfseries frequency\+Bin}
+\item 
+\Hypertarget{struct_peak_a2924a85f10fcfee55b04ab603f84e979}\label{struct_peak_a2924a85f10fcfee55b04ab603f84e979} 
+double {\bfseries magnitude}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a strong local peak in a spectrogram. 
+
+A \doxylink{struct_peak}{Peak} stores the time position, frequency-\/bin position, and magnitude of a detected spectrogram point that passed the peak-\/selection process. 
+
+\label{doc-constructors}
+\Hypertarget{struct_peak_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_peak_a0d3ce6f0301256af4d28fe47bf4f4b54}\index{Peak@{Peak}!Peak@{Peak}}
+\index{Peak@{Peak}!Peak@{Peak}}
+\doxysubsubsection{\texorpdfstring{Peak()}{Peak()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{struct_peak_a0d3ce6f0301256af4d28fe47bf4f4b54} 
+Peak\+::\+Peak (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a default \doxylink{struct_peak}{Peak}. 
+
+Initializes all values to zero \Hypertarget{struct_peak_a8583e5b039afa0b29eafa5e2a80cd634}\index{Peak@{Peak}!Peak@{Peak}}
+\index{Peak@{Peak}!Peak@{Peak}}
+\doxysubsubsection{\texorpdfstring{Peak()}{Peak()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{struct_peak_a8583e5b039afa0b29eafa5e2a80cd634} 
+Peak\+::\+Peak (\begin{DoxyParamCaption}\item[{int}]{time\+Index}{, }\item[{int}]{frequency\+Bin}{, }\item[{double}]{magnitude}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a \doxylink{struct_peak}{Peak} with explicit values. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em time\+Index} & Time-\/frame index where the peak occurs \\
+\hline
+{\em frequency\+Bin} & Frequency-\/bin index where the peak occurs \\
+\hline
+{\em magnitude} & Magnitude of the peak \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_peak_8h}{Peak.\+h}}\end{DoxyCompactItemize}
